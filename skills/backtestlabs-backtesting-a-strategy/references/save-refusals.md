@@ -7,7 +7,7 @@
 | Refusal | Fix |
 |---|---|
 | A character outside Latin letters, digits, spaces and ASCII punctuation in `strategy_name` (seen: an em dash) | Replace it with a hyphen or a space. |
-| A validation section missing a validation (seen: `validation.parameterSensitivity is required` after the four plan-gated blocks were dropped from a Hub document) | A present `validation` section carries all ten validations with every key, enabled or not. Leave the section out entirely to take the skeleton's, or send it complete. |
+| A validation section missing a validation (seen: `validation.parameterSensitivity is required` after the four plan-gated blocks were dropped from a starter strategy's document) | A present `validation` section carries all ten validations with every key, enabled or not. Leave the section out entirely to take the skeleton's, or send it complete. |
 | A global section missing a key, or carrying one the reference does not list | Send the section with exactly the skeleton's keys. `execution_mode` and `execution_interval` may be left out of `data_source`; they are filled in. |
 | `execution_mode` not matching the interval (`intraday` below 1d, `eod` at 1d and above) or `execution_interval` differing from `interval` | Leave both out. |
 | `years_value` not null when the definition is not `last_n_years`; a key other than `definition` and `years_value` under `last_n_years` | Follow the period definition's keys exactly. |

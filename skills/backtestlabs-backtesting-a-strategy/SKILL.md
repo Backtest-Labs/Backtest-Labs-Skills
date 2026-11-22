@@ -1,6 +1,6 @@
 ---
 name: backtestlabs-backtesting-a-strategy
-description: Takes a trading strategy the user describes, names, or picks from the Backtest Labs Strategy Hub, builds it as a Backtest Labs strategy document, saves it, runs the backtest and reports a first summary. Use when the user wants to backtest, test, try, build or run a strategy on Backtest Labs, or to copy a Strategy Hub strategy and run it. Not for reading a finished run in depth (reading-backtest-results), diagnosing trades (trade-log-forensics) or exporting code (porting-and-exporting-code).
+description: Takes a trading strategy the user describes, names, or picks from the Backtest Labs starter strategies, builds it as a Backtest Labs strategy document, saves it, runs the backtest and reports a first summary. Use when the user wants to backtest, test, try, build or run a strategy on Backtest Labs, or to copy a starter strategy or a shared strategy and run it. Not for reading a finished run in depth (reading-backtest-results), diagnosing trades (trade-log-forensics) or exporting code (porting-and-exporting-code).
 ---
 
 # Backtesting a strategy on Backtest Labs
@@ -42,9 +42,9 @@ Fill every row before step 7. State the chosen value and whether the user gave i
 | Risk exits | stop, target, trailing only when the user names them (exit-engineering sets them from data) |
 | Validations | the skeleton's six on; the four plan-gated ones off unless the user asks |
 
-## Starting from the Strategy Hub
+## Starting from a starter or shared strategy
 
-When the user wants a ready-made strategy: `search_hub` with the filters (query words, `nodes`, `categories`, `tickers`, `interval`, the metric bounds, `sort`); `get_hub_strategy` with the `hub_id` for the document; `create_strategy` with that document and `source_hub_id` set to the hub id, which records the copy as a fork. Change the tickers, interval or period in the copy before saving when the user asks. The Hub document carries all ten validation sections; keep them, the save switches off what the plan lacks. Hub strategies are built at the Professional plan's limits, so a copy on a smaller plan is trimmed on save: report what was trimmed.
+When the user wants a ready-made strategy: `search_hub` with the filters (query words, `nodes`, `categories`, `tickers`, `interval`, the metric bounds, `sort`) lists the starter strategies, and with `favorites` true the strategies the user has favorited; `get_hub_strategy` with the `hub_id` for the document; `create_strategy` with that document and `source_hub_id` set to the hub id, which records the copy as a fork. When the user gives a shared strategy's link, the `hub_id` is the id at the end of it (`/s/<id>`). Change the tickers, interval or period in the copy before saving when the user asks. The document carries all ten validation sections; keep them, the save switches off what the plan lacks. Starter strategies are built at the Professional plan's limits, so a copy on a smaller plan is trimmed on save: report what was trimmed.
 
 ## Changing a saved strategy
 
