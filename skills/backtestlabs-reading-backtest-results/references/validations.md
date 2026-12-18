@@ -14,7 +14,7 @@ The "actual" figures are on that same closed-trade path, not the run's bar-by-ba
 
 ## Trade Sequence (`trade_sequence`)
 
-Reorders the same closed trades without replacement, so every path ends at the same equity and only the order differs. Answers: how much of the drawdown, the losing streak and the time underwater was the luck of the order. Needs at least five closing trades.
+Reorders the same closed trades without replacement, so every path ends at the same equity and only the order differs. Answers: how much of the drawdown, the losing streak and the time underwater was the luck of the order.
 
 Read: `max_drawdown_percentile_rank` (higher is milder than most orderings), `longest_losing_streak` and `longest_time_underwater` each with actual, median, p95 and percentile rank.
 
@@ -34,7 +34,7 @@ Each half is its own backtest from a flat start with the full starting cash: the
 
 Classifies every bar of the ticker's own price by trend (moving-average slope rising or flat against falling) and volatility (terciles of the run's rolling volatility), with no re-run. Answers: does the edge show up across conditions or in one of them. A regime under 20 bars is absent, not zero.
 
-Read: `annualized_return_pct_by_regime` for `uptrend`, `downtrend`, `low_vol`, `medium_vol`, `high_vol`; `annualized_return_spread_pp` per axis (best minus worst). The overview carries the strategy's returns only. Fetch the `market_regime` section whenever a benchmark ran: it holds the per-cell Sharpe, the closed-trade win rates (trades counted by exit bar) and the benchmarks bucketed by the same regimes, which the trap below needs.
+Read: `total_return_pct_by_regime` for `uptrend`, `downtrend`, `low_vol`, `medium_vol`, `high_vol` (each regime's total return over its bars, never annualized); `total_return_spread_pp` per axis (best minus worst). The overview carries the strategy's returns only. Fetch the `market_regime` section whenever a benchmark ran: it holds the per-cell Sharpe, the closed-trade win rates (trades counted by entry bar) and the benchmarks bucketed by the same regimes, which the trap below needs.
 
 Trap: a long-only strategy that earns in uptrends and loses in downtrends is describing the market; the question is whether it lost less than buy and hold in the downtrend cell, which only the section's benchmark rows answer.
 
