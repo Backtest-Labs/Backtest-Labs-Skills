@@ -67,4 +67,4 @@ Percentiles: sort the values, take the value at rank ceil(p/100 x n). Report the
 
 A closing fill belongs to an underwater period when its `timestamp` is at or after the period's `start` and at or before its `end` (from the `drawdowns` section). Its month is the `timestamp`'s calendar month, which matches `periodic_returns`.
 
-Weekday of exit: from `timestamp`. Timestamps are the bar's start in UTC; on a stock intraday run convert to New York time, where a bar from 20:00 on belongs to the next day. Daily bars carry midnight.
+Weekday of exit: from `timestamp`. Stock intraday timestamps are the bar's start time in New York; daily bars carry midnight.
