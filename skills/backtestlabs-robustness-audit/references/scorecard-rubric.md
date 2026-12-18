@@ -4,7 +4,7 @@ For each validation: the fields to quote, the thresholds the service applies (qu
 
 ## Sample
 
-`closed_trades` and each validation's `confidence`. Below about 30 closed trades, the trade-based tests (Monte Carlo, Trade Sequence, the per-trade parts of Hold-Out) describe a handful of outcomes; Trade Sequence needs at least five. `data_sufficiency` in the summary section flags each annualized statistic. Leaves open: nothing can be concluded from a thin sample; the honest row is the count.
+`closed_trades` and each validation's `confidence`. Below about 30 closed trades, the trade-based tests (Monte Carlo, Trade Sequence, the per-trade parts of Hold-Out) describe a handful of outcomes. `data_sufficiency` in the summary section flags each annualized statistic. Leaves open: nothing can be concluded from a thin sample; the honest row is the count.
 
 ## Hold-Out
 
@@ -44,7 +44,7 @@ Quote `tolerance_score` (100 means no effect; null with a note when the baseline
 
 ## Market Regime
 
-Quote `annualized_return_pct_by_regime` for the five regimes and `annualized_return_spread_pp` per axis; the section adds per-cell Sharpe, closed-trade win rates and the benchmarks in the same buckets. Trap: a long-only strategy losing in the downtrend regime is the market; the question is the benchmark's loss in the same cell. Leaves open: whether a gate on the losing regime would have kept the gains (build the gated variant, one change).
+Quote `total_return_pct_by_regime` for the five regimes and `total_return_spread_pp` per axis; the section adds per-cell Sharpe, closed-trade win rates and the benchmarks in the same buckets. Trap: a long-only strategy losing in the downtrend regime is the market; the question is the benchmark's loss in the same cell. Leaves open: whether a gate on the losing regime would have kept the gains (build the gated variant, one change).
 
 ## Cross-reads
 

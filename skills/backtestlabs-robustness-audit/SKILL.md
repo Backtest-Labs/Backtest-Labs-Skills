@@ -40,7 +40,7 @@ Monte Carlo   final equity rank <x>; CI <lower> to <upper>; max DD actual <x>% v
 Sequence      drawdown rank <x>; loss streak actual <n> vs median <m> / p95 <p>; time underwater actual <n> vs p95 <p>
 Cost stress   survives 1.5x/2x/3x <flags>; breakeven <x>x or "beyond 3x"; profit change per 1x <x>%; service tolerance <level>
 Execution     tolerance <x>; baseline Sharpe <x>, avg delayed <x>, worst <x> (<run>); entry sens <x> / exit sens <x>; significance <label>
-Regime        annualized return uptrend <x>% / downtrend <x>%; low vol <x>% / high vol <x>%; spread trend <x> pp, vol <x> pp
+Regime        total return uptrend <x>% / downtrend <x>%; low vol <x>% / high vol <x>%; spread trend <x> pp, vol <x> pp
 
 What holds together: <two or three sentences from the cross-read>
 Open questions: <each with the skill or run that answers it>
