@@ -39,7 +39,7 @@ A target set from these numbers is exit-engineering's job; here the finding is t
 | P&L by exit weekday | | a weekday effect on daily data is usually noise unless the strategy is calendar-based |
 | Holding time: median `holding_period_hours`, winners against losers | | losers held much longer than winners means the strategy waits for a signal that comes late when wrong: a Max Hold or a stop |
 | Loss by holding bucket | `holding_period_hours` is calendar time from the entry fill to the exit fill, so a daily bar held over a weekend reads 72. Bucket by calendar days on daily and longer intervals (1, 2 to 5, 6 to 20, longer) and by hours on intraday ones (within a session, 2 to 5 sessions, longer; crypto trades 24 hours a day); sum losses per bucket | which duration carries the losses |
-| Regime | overview `market_regime.total_return_pct_by_regime` | a loss concentrated in one cell is a gate question (Direction Filter on a trend series, Volatility Regime) |
+| Regime | overview `market_regime.annualized_return_pct_by_regime` | a loss concentrated in one cell is a gate question (Direction Filter on a trend series, Volatility Regime) |
 | Underwater periods | `drawdowns` section; sum `realized_pnl` of closing fills inside each | few chains making the drawdown: sizing or stop; many: regime or frequency |
 
 ## 5. Sequence (was it the order)
