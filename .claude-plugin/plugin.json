@@ -1,8 +1,8 @@
 {
   "name": "backtestlabs",
   "displayName": "Backtest Labs",
-  "version": "0.2.9",
-  "description": "Build, backtest, diagnose, validate and export trading strategies with the Backtest Labs MCP server: seven skills that chain its tools into complete workflows.",
+  "version": "0.3.0",
+  "description": "Build, backtest, diagnose, validate and export trading strategies with the Backtest Labs MCP server: eight skills that chain its tools into complete workflows.",
   "author": {
     "name": "Backtest Labs",
     "url": "https://www.backtestlabs.com"
