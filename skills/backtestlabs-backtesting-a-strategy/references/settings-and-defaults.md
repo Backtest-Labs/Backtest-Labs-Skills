@@ -13,7 +13,7 @@ The document skeleton from `get_document_reference` is what the editor writes fo
 
 Period definitions and the keys each reads: `last_n_units` reads `value` and `unit` (`days` or `months`); `last_n_years` holds only `definition` and `years_value` (a fraction is allowed); `date_range` reads `start_date` and `end_date`. `years_value` must be null unless the definition is `last_n_years`.
 
-Stock intraday bars are counted from the 09:30 ET open: a 1h interval has seven bars a session, 4h has two (09:30 and 13:30), 12h one. Crypto bars start on the hour UTC and trade every day. `extended_hours` true includes pre-market and after-hours stock bars.
+Stock intraday bars are counted from the 09:30 ET open: a 1h interval has seven bars a session, 4h has two (09:30 and 13:30), 12h one. Crypto bars start on the hour UTC and trade every day. `extended_hours` true is all hours: every hour the feed trades, with 1h and longer bars counted from 20:00 ET; before 7 December 2026 it holds 08:00 to 17:00 ET.
 
 ## Portfolio
 
@@ -48,7 +48,7 @@ Fills are at the next bar's open after the signal bar. A signal on the last bar 
 
 ## Validations in the skeleton
 
-On by default: `monteCarlo` (1000 simulations, 0.95), `tradeSequence` (1000 permutations), `marketRegime`, `holdOut` (split 0.5), `rollingWindow` (5 rolling windows), `costStress`. Off by default: `parameterSensitivity`, `overfitting`, `walkForward`, `executionRobustness`. A validation the plan lacks is switched off on save; `get_account.validations.available` lists what runs. A free account with `free_runs_left` above 0 keeps every validation.
+On by default: `monteCarlo` (1000 simulations, 0.95), `tradeSequence` (1000 permutations), `marketRegime`, `holdOut` (split 0.5), `rollingWindow` (5 rolling windows), `costStress`. Off by default: `parameterSensitivity`, `overfitting`, `walkForward`, `executionRobustness`. A validation the plan lacks is switched off on save; `get_account.validations.available` lists what runs.
 
 ## What the plan trims on save
 

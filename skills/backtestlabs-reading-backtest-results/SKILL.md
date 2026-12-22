@@ -1,6 +1,6 @@
 ---
 name: backtestlabs-reading-backtest-results
-description: Reads a completed Backtest Labs backtest in a fixed order, validity first, into a review, or explains one metric, validation, chart or result the user asks about. Use when the user asks how a backtest did, what a number means, whether a result holds up, to compare a strategy with buy and hold, or to look at a chart. Not for building a strategy (backtesting-a-strategy), diagnosing individual trades (trade-log-forensics) or the full validation suite (robustness-audit).
+description: Reads a completed Backtest Labs backtest in a fixed order, validity first, into a review, or explains one metric, validation, chart or result the user asks about. Use when the user asks how a backtest did, what a number means, whether a result holds up, to compare a strategy with buy and hold, or to look at a chart. Not for building a strategy (backtesting-a-strategy), diagnosing individual trades (trade-log-forensics), the full validation suite (robustness-audit) or trades made outside Backtest Labs (analyzing-uploaded-trades).
 ---
 
 # Reading backtest results on Backtest Labs
@@ -11,7 +11,7 @@ A completed run answers through four tools: `get_results` (overview, then sectio
 
 Follow the order. Each step is one call; stop early when the user's question is answered.
 
-1. **Find the run.** `list_runs` lists the ten most recent completed runs, newest first, with per-ticker headline stats. Use the run the user names, else the newest. Older runs are gone.
+1. **Find the run.** `list_runs` lists the most recent completed runs, newest first, as many as the plan keeps, with per-ticker headline stats. Use the run the user names, else the newest. Older runs are gone.
 2. **Validity gate** with `get_results` and the run id only. Before any metric, read `warnings` (dropped tickers, benchmarks that failed or started late, validations refused or skipped and why), each ticker's `coverage` (traded bars against period bars), and under `run.validations` which validations ran for which tickers. A late-starting benchmark makes the excess return a comparison over different periods; say so.
 3. **Headline per ticker** from the overview: total return against the benchmark's (`excess_return_pp`), CAGR, max drawdown and its longest stretch, Sharpe, Sortino, Calmar, closed trades, win rate, profit factor, payoff ratio, expectancy, cost drag, average leverage, final equity.
 4. **The summary section** (`section` `summary`) for what the overview leaves out: gross against net return and the four drag lines (commission, slippage, borrow, interest); winning, losing and breakeven trades, average and largest win and loss, streaks, SQN, P&L standard deviation; `data_sufficiency`, which says whether enough bars exist for each annualized statistic; the drawdown distribution (mean, median and 95th percentile depth and duration); dividends; turnover; margin calls.

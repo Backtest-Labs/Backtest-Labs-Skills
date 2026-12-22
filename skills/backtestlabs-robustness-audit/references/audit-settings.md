@@ -28,7 +28,7 @@ The `validation` section as saved for the audit. A present section carries all t
 - The key must shape an output the graph reads on the way to a trade; a key that only changes a drawn line does not resolve and is a run problem.
 - `min` and `max` inside the key's tunable range; `steps` 1 to 5. Every value tried, with the node's other settings, must keep the node's own rules: a crossover's fast period stays below its slow one, oversold below overbought. A sweep that would break one is a run problem.
 - Prefer the parameter the strategy's logic turns on: the period of the entry indicator, the threshold of the entry oscillator, a stop or target value.
-- Combinations are the product of the steps; two parameters at five steps are 25 combinations per window, on 10 windows 250 backtests. Mention the count with the daily cap; the wall-clock estimate is `run_backtest`'s own `estimate` label, not a figure of yours.
+- Combinations are the product of the steps; two parameters at five steps are 25 combinations per window, on 10 windows 250 backtests. Mention the count with the runtime remaining, or the price on Pay-Per-Run; the wall-clock estimate is `run_backtest`'s own `estimate` label, not a figure of yours.
 
 ## Overfitting and Sensitivity
 
@@ -38,7 +38,7 @@ The ranking metric is Sharpe for Sensitivity and Overfitting, and the Walk Forwa
 
 ## Plan gating
 
-`get_account.validations.available` lists what runs. A validation the plan lacks is switched off on save and named in `run_backtest.validations_removed_by_plan`; a free account with `free_runs_left` above 0 keeps every validation. The scorecard lists the validations that did not run with the reason.
+`get_account.validations.available` lists what runs. A validation the plan lacks is switched off on save and named in `run_backtest.validations_removed_by_plan`. The scorecard lists the validations that did not run with the reason.
 
 ## Rolling window mode
 
