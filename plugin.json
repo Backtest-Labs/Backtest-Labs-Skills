@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "backtestlabs",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Build, backtest, diagnose, validate and export trading strategies with the Backtest Labs MCP server: eight skills that chain its tools into complete workflows.",
   "author": {
     "name": "Backtest Labs",

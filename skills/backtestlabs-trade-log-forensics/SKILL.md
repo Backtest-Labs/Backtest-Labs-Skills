@@ -1,6 +1,6 @@
 ---
 name: backtestlabs-trade-log-forensics
-description: "Diagnoses where a Backtest Labs strategy's edge leaks by computing, from the full trade log and the drawdown table, what no tool reports directly: exit quality from favorable excursion captured, entry quality from adverse excursion on winners against losers, the cost share of profit, loss streaks, losses by holding time and the trades behind each underwater period. Use when the user asks why a strategy lost money, what went wrong in a period, where the losses come from, whether entries or exits are the problem, or which trades caused the drawdown, of a backtest or of a trade upload (trades made outside Backtest Labs). Not for setting stop and target levels (exit-engineering) or for the validation suite (robustness-audit)."
+description: "Diagnoses where a Backtest Labs strategy's edge leaks by computing, from the full trade log and the drawdown table, what no tool reports directly: exit quality from favorable excursion captured, entry quality from adverse excursion on winners against losers, the cost share of profit, loss streaks, losses by holding time and the trades behind each underwater period. Use when the user asks why a strategy lost money, what went wrong in a period, where the losses come from, whether entries or exits are the problem, or which trades caused the drawdown, of a backtest or of a Trade Analyzer upload (trades made outside Backtest Labs). Not for setting stop and target levels (exit-engineering) or for the validation suite (robustness-audit)."
 ---
 
 # Trade-log forensics on Backtest Labs
@@ -36,7 +36,7 @@ A legitimate quiet stretch with no trades is data, not a bug. A zero-trade windo
 
 ## An uploaded trade list
 
-The same diagnostics run on a trade upload (a list of trades made outside Backtest Labs, stored by analyzing-uploaded-trades), with these differences:
+The same diagnostics run on a Trade Analyzer upload (a list of trades made outside Backtest Labs, stored by analyzing-uploaded-trades), with these differences:
 
 1. **Context.** `list_uploads` for the upload id if not given; when several uploads carry the same file name, take the one the user described and otherwise the newest (the list is newest first), and say which. `get_upload_results` with the id for the overview: read `validity` first (`basis` `closed_trades` means the trades were booked at their exits with no price data behind them), then the headline. Then the `trade_distribution` section (wins, losses, expectancy, largest win and loss, streaks) and the `drawdowns` section (the ten deepest underwater periods).
 2. **The table is already built.** `get_upload_trades` returns one row per closed trade, in the order they closed, 200 rows a page: `pnl` (net), `return_pct`, `commission`, `slippage`, `swap`, `mae`, `mfe` (both in money), `holding_hours`, with the entry and exit time and price. There are no fill rows to pair and no `chain_id`. Fetch every page before computing.

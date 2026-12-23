@@ -1,6 +1,6 @@
 # The parameters of an import
 
-`analyze_trades` answers `import.parameters`, one entry per key: `{key, state, value, source}`. Pass the user's values back in `parameters`, an object by key. An unknown key or a value of the wrong type is refused with the path of the value. `read_docs` page `trade-upload-settings` describes each setting as the Trade Upload page shows it.
+`analyze_trades` answers `import.parameters`, one entry per key: `{key, state, value, source}`. Pass the user's values back in `parameters`, an object by key. An unknown key or a value of the wrong type is refused with the path of the value. `read_docs` page `trade-analyzer-settings` describes each setting as the Trade Analyzer page shows it.
 
 ## States
 
