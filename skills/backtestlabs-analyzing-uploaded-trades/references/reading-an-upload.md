@@ -1,6 +1,6 @@
 # Reading an upload
 
-Every answer carries `units`, which defines each value name it uses, and `reason_codes` when it carries a reason code. Those legends are the definition; this page says where to look and how the blocks relate. `read_docs` page `trade-upload-report` describes each figure and chart as the report shows it.
+Every answer carries `units`, which defines each value name it uses, and `reason_codes` when it carries a reason code. Those legends are the definition; this page says where to look and how the blocks relate. `read_docs` page `trade-analyzer-report` describes each figure and chart as the report shows it.
 
 ## The overview (`get_upload_results` with the upload id alone)
 
