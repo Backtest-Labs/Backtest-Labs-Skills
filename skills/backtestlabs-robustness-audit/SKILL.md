@@ -5,7 +5,7 @@ description: Runs a Backtest Labs strategy once with every validation the plan i
 
 # Robustness audit on Backtest Labs
 
-Ten validations, each answering one question, run on the same backtest. Read alone, each is a number with a service rating beside it. Read in order, they separate four different reasons a backtest can look better than the strategy is: too little data, a result made in one period, a parameter choice that was the best of many, and frictions the simulation did not charge. This skill is that order.
+Ten validations, each answering one question, run on the same backtest. Read alone, each is a number with a score beside it. Read in order, they separate four different reasons a backtest can look better than the strategy is: too little data, a result made in one period, a parameter choice that was the best of many, and frictions the simulation did not charge. This skill is that order.
 
 ## Workflow
 
@@ -51,4 +51,4 @@ Report what each test shows. A score is quoted as the app's score, with the part
 ## References
 
 - `references/audit-settings.md`: the validation section for the audit, with the Walk Forward parameter format and the runtime it implies.
-- `references/scorecard-rubric.md`: per test, the numbers that matter, the service's thresholds, the trap, and the cross-reads.
+- `references/scorecard-rubric.md`: per test, the numbers that matter, the trap, and the cross-reads.
