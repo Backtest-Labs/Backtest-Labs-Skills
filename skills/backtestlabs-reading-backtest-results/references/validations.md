@@ -1,6 +1,6 @@
 # Validations
 
-Each validation that ran appears as an overview block under `tickers.<ticker>.validations` in `get_results`, and in full as a section (`monte_carlo`, `trade_sequence`, `hold_out`, `market_regime`, `rolling_window`, `cost_stress`, `execution_robustness`, `parameter_sensitivity`, `walk_forward`, `overfitting`). A validation that did not run shows its status and reason instead. `confidence` (high, medium, low) is the service's reliability rating from sample size; `risk_assessment` or `risk_level` is its own banding. Quote both as the service's ratings, not as yours.
+Each validation that ran appears as an overview block under `tickers.<ticker>.validations` in `get_results`, and in full as a section (`monte_carlo`, `trade_sequence`, `hold_out`, `market_regime`, `rolling_window`, `cost_stress`, `execution_robustness`, `parameter_sensitivity`, `walk_forward`, `overfitting`). A validation that did not run shows its status and reason instead. Each block carries `score`: `state` (pass, warning, fail, or info with a `reason` when it cannot be scored), `total` from 0 to 100 and `low_confidence` (true when the trades are under the validation's floor). The section adds the weighted `parts`, the `checks` a pass also needs and the fail and pass `lines`. Quote it as the app's score, not as yours, and report the parts with the state.
 
 ## Monte Carlo (`monte_carlo`)
 
@@ -24,7 +24,7 @@ Trap: a run whose actual drawdown ranks near the p95 of its own orderings got a 
 
 Splits the period into an earlier in-sample and a later out-of-sample part (split 0.5, 0.6 or 0.7) and runs each on its own. Answers: did it keep working in the later part.
 
-Read: `split_date`; for Sharpe, CAGR, max drawdown and win rate the `in_sample`, `out_of_sample` and `change_pct` (relative to in-sample; negative is worse out of sample, the drawdown's too); `closed_trades` in each part (a thin out-of-sample count makes every out-of-sample figure tentative); `buy_hold_cagr_pct` per part; `average_degradation_pct` (mean size of the changes that went worse) drives `risk_assessment`.
+Read: `split_date`; for Sharpe, CAGR, max drawdown and win rate the `in_sample`, `out_of_sample` and `change_pct` (relative to in-sample; negative is worse out of sample, the drawdown's too); `closed_trades` in each part (a thin out-of-sample count makes every out-of-sample figure tentative); `buy_hold_cagr_pct` per part.
 
 Trap: a better out-of-sample half can be a friendlier market, not a better strategy; read it beside `buy_hold_cagr_pct` for the same halves.
 
@@ -50,15 +50,15 @@ Trap: rolling windows overlap, so one good stretch lifts several windows; non-ov
 
 Scales commission and slippage from 1x to 3x and re-runs. Answers: how much cost assumption the profit can absorb.
 
-Read: `breakeven_cost_multiplier` (null with a note when still profitable at 3x, or when unprofitable at 1x), `baseline_net_profit`, `net_profit_at_2x` and `_3x`, `sharpe_ratio_at_2x`, `max_drawdown_pct_at_2x`, `profit_change_per_1x_cost_pct` (least-squares change of net profit per 1x of costs, relative to baseline), the `survives_1_5x`, `_2x`, `_3x` flags, `cost_sensitivity` and `stress_tolerance`.
+Read: `breakeven_cost_multiplier` (null with a note when still profitable at 3x, or when unprofitable at 1x), `baseline_net_profit`, `net_profit_at_2x` and `_3x`, `sharpe_ratio_at_2x`, `max_drawdown_pct_at_2x`, `profit_change_per_1x_cost_pct` (least-squares change of net profit per 1x of costs, relative to baseline) and `cost_sensitivity`.
 
-Trap: `survives_3x` true with `profit_change_per_1x_cost_pct` near -25 means a quarter of the profit per cost step; the strategy survives, thinner each step.
+Trap: a profit still positive at 3x with `profit_change_per_1x_cost_pct` near -25 means a quarter of the profit per cost step; the strategy survives, thinner each step.
 
 ## Execution Robustness (`execution_robustness`)
 
 Re-runs with entry and exit fills delayed one to three bars, separately and together. Answers: does the edge depend on getting filled on the bar after the signal.
 
-Read: `baseline_sharpe`, `avg_delayed_sharpe`, `worst_sharpe` with `worst_run_label`, `best_sharpe`, baseline and worst-run total return, `entry_sensitivity` against `exit_sensitivity` (which side of the trade is fragile), `significance` with its p-value, `tolerance_score` (100 means the delays had no effect; null with a note when the baseline Sharpe is about 0), `risk_level`. The full section adds the per-run rows and the worst single trade's impact.
+Read: `baseline_sharpe`, `avg_delayed_sharpe`, `worst_sharpe` with `worst_run_label`, `best_sharpe`, baseline and worst-run total return, `significance` with its p-value. The full section adds the per-run rows, which show whether late entries or late exits cost more, and the worst single trade's impact.
 
 Trap: a short average holding period (`avg_hold_bars` in the section) makes a one-bar delay a large fraction of the trade; read the delay against the holding time.
 
@@ -74,7 +74,7 @@ Trap: the test is one at a time; it does not see interactions. A broad variation
 
 Re-optimizes the selected parameters on each in-sample window and applies the winners to the following out-of-sample window; stitches the out-of-sample segments. Answers: would it have kept working traded live with periodic re-tuning.
 
-Read: `walk_forward_efficiency_pct` (annualized out-of-sample return over annualized in-sample; the service marks 50% as the passing line and flags above 100% as an anomaly to look into), `stitched_oos` (total return, CAGR, Sharpe, max drawdown of the stitched track), `buy_and_hold_total_return_pct` over the same stitched bars, `oos_profitable_windows` of `oos_total_windows`, the `battery` checks (`combined_oos_profitable`, `wfe_pass`, `consistency`, `worst_window_drawdown`), `parameters_jumpy` (the chosen values jumped between windows), `risk_assessment`, `confidence`. The full section adds per-window rows (chosen parameters, in-sample and out-of-sample return, Sharpe, drawdown, fills, WFE) and `param_stability` per parameter (values chosen, spread, largest step).
+Read: `walk_forward_efficiency_pct` (annualized out-of-sample return over annualized in-sample; 50% is the common passing line, and above 100% the out-of-sample windows beat the optimized in-sample ones, which is luck or a trend the optimizer could not see), `stitched_oos` (total return, CAGR, Sharpe, max drawdown of the stitched track), `buy_and_hold_total_return_pct` over the same stitched bars, `oos_profitable_windows` of `oos_total_windows`, `parameters_jumpy` (the chosen values jumped between windows). The full section adds per-window rows (chosen parameters, in-sample and out-of-sample return, Sharpe, drawdown, fills, WFE) and `param_stability` per parameter (values chosen, spread, largest step).
 
 Trap: a stitched track that trails buy and hold on the same bars means the re-optimization is not earning its keep, whatever the WFE.
 
@@ -82,6 +82,6 @@ Trap: a stitched track that trails buy and hold on the same bars means the re-op
 
 Builds a pool of variants with every tunable parameter varied together, runs each over the full period, and judges the pool by combinatorially symmetric cross-validation. Answers: is the result an edge or the best of many settings.
 
-Read: `pbo_pct` (Probability of Backtest Overfitting: share of splits where the in-sample winner finished in the bottom half out of sample; the service bands it robust to 20, borderline 20 to 50, likely overfit from 50), `probability_oos_loss_pct`, `deflated_sharpe_ratio_pct` (probability the Sharpe beats the best luck would produce in this pool; survives deflation from 95, inconclusive 50 to 95, plausibly luck below 50), `probabilistic_sharpe_ratio_pct` (beats zero), `baseline_sharpe_annualized` against `expected_max_sharpe_annualized`, `degradation_slope`, `trials_executed`, `min_track_record_met`, `min_backtest_length_met`.
+Read: `pbo_pct` (Probability of Backtest Overfitting: share of splits where the in-sample winner finished in the bottom half out of sample; at 50 and above, picking the in-sample winner was no better than a coin flip), `probability_oos_loss_pct`, `deflated_sharpe_ratio_pct` (probability the Sharpe beats the best chance alone would produce in this pool; above 95 the Sharpe stands after the deflation, below 50 a pool this size is expected to produce a Sharpe this high by chance), `probabilistic_sharpe_ratio_pct` (beats zero), `baseline_sharpe_annualized` against `expected_max_sharpe_annualized`, `degradation_slope`, `trials_executed`, `min_track_record_met`, `min_backtest_length_met`.
 
-Trap: the luck benchmark comes from this pool only, not from everything the user has tried; a second round of changes after reading it is more trials the number does not know about.
+Trap: the benchmark comes from this pool only, not from everything the user has tried; a second round of changes after reading it is more trials the number does not know about.
