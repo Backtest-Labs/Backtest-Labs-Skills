@@ -1,6 +1,6 @@
 # Scorecard rubric
 
-For each validation: the fields to quote, the thresholds the service applies (quoted as the service's), the trap, and what it leaves open. Fields are from the `get_results` overview block; the full section is named where it adds rows. Every validation's block also carries `score`: `state`, `total` and `low_confidence`, or a `reason` when it cannot be scored. Its section adds the weighted `parts`, the `checks` a pass also needs and the fail and pass `lines`. Quote it as the app's score.
+For each validation: the fields to quote, the trap, and what it leaves open. Fields are from the `get_results` overview block; the full section is named where it adds rows. Every validation's block also carries `score`: `state`, `total` and `low_confidence`, or a `reason` when it cannot be scored. Its section adds the weighted `parts`, the `checks` a pass also needs and the fail and pass `lines`. Quote it as the app's score.
 
 ## Sample
 

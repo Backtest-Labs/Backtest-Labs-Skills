@@ -72,7 +72,7 @@ Report what the numbers show and how to read them. No verdict on whether to trad
 ## References
 
 - `references/metrics.md`: every summary value, what it shows, how to read it, the trap.
-- `references/validations.md`: the ten validations, the question each answers, the fields to read, the thresholds the service uses, the trap.
+- `references/validations.md`: the ten validations, the question each answers, the fields to read, the trap.
 - `references/charts.md`: which chart answers which question; the token rules.
 - `references/engine-rules.md`: engine facts that change how a result reads.
 - `references/docs-map.md`: topic to `read_docs` page id.
