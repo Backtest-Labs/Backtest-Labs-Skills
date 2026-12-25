@@ -31,14 +31,14 @@ A validation that ran has a `score`:
 
 | Validation | Parts | Checks |
 |---|---|---|
-| Monte Carlo | `profit_holds` (simulated paths ending above the start), `profit_beats_drawdown` (paths whose net profit beats their deepest drawdown), `risk_of_ruin` (paths never at half the start) | none |
-| Trade Sequence | `profit_beats_drawdown`, `account_survives` (orderings never at half the start) | `drawdown_within_double` (95% of the orderings' drawdowns under double the trades' own) |
+| Monte Carlo | `profit_holds` (simulations ending above the starting capital), `worst_case_drawdown` (the drawdown 5% of simulations go beyond, against the trades' own: 100 no deeper, 50 double, 0 triple), `chance_of_ruin` (simulations that fall to half the starting capital: 100 none, 0 at 10%) | `profit_above_65_percent` (of simulations) |
+| Trade Sequence | `worst_case_drawdown` and `chance_of_ruin` as Monte Carlo's, over the orderings; `trade_order` (orderings that drew down no further than the trades' own order: 100 at half or more, 0 at none) | `ruin_under_5_percent` (of orderings) |
 | Hold-Out | `return_kept`, `sharpe_kept`, `drawdown_kept` (out-of-sample against in-sample) | `in_sample_made_money`, `out_of_sample_made_money` (return and Sharpe above 0) |
-| Rolling Window | `windows_made_money`, `profit_kept` (after losing windows), `spread_of_gains` (how evenly the windows share the gains) | none |
-| Market Regime (per file symbol) | `trend`, `volatility` (profit kept across that axis's regimes) | `two_volatility_levels_made_money` |
+| Rolling Window | `periods_made_money`, `profit_kept_after_losses`, `gains_spread` (how evenly the gains are shared), over the periods the windows cover, each once | `no_period_over_half` (of the net profit) |
+| Market Regime (per file symbol) | `trend`, `volatility` (profit kept across that axis's regimes) | `half_of_trend_profit_kept`, `two_volatility_levels_made_money` |
 | Cost Stress | `cost_cushion` (the break-even cost multiple, 1x at 0 to 3x at 100), `profit_kept_at_double_costs` | none |
 
-Report a score as its state with the parts that made it, never as a single grade. Hold-Out can score 100 on what was kept and still be a warning: the parts compare the two periods, the checks ask whether each period's return and Sharpe ratio are above zero, so a period with a profit and a Sharpe ratio under zero fails its check. A validation's section also carries that validation's own labels (a risk level, Rolling Window's trend, Cost Stress's tolerance and cost sensitivity); the score is the upload's summary, and a label is not its state.
+Report a score as its state with the parts that made it, never as a single grade. Hold-Out can score 100 on what was kept and still be a warning: the parts compare the two periods, the checks ask whether each period's return and Sharpe ratio are above zero, so a period with a profit and a Sharpe ratio under zero fails its check. A validation's section also carries that validation's own labels (Rolling Window's trend, Cost Stress's cost sensitivity); the score is the upload's summary, and a label is not its state.
 
 ## Validation sections (`section` set to the validation's name)
 

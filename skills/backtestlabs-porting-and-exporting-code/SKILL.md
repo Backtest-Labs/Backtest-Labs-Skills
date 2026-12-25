@@ -33,7 +33,7 @@ Files: <name (characters)> ...                          (export)
 Mapping: <script element> -> <node type> {<fields>} ...  (port)
 Divergences: <construct>: <what the port does instead, effect on signals>
 Parity: <what the export-back diff matched and what it did not>
-Readiness (if asked): cost stress <survives flags>; execution tolerance <x>; capacity p95 <x>% of ADV; warm-up <n bars>
+Readiness (if asked): cost stress breakeven <x>x; execution avg delayed Sharpe <x> vs baseline <x>; capacity p95 <x>% of ADV; warm-up <n bars>
 How to read it: <two sentences>
 ```
 

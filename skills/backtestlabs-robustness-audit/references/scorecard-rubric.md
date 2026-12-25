@@ -1,14 +1,14 @@
 # Scorecard rubric
 
-For each validation: the fields to quote, the thresholds the service applies (quoted as the service's), the trap, and what it leaves open. Fields are from the `get_results` overview block; the full section is named where it adds rows.
+For each validation: the fields to quote, the thresholds the service applies (quoted as the service's), the trap, and what it leaves open. Fields are from the `get_results` overview block; the full section is named where it adds rows. Every validation's block also carries `score`: `state`, `total` and `low_confidence`, or a `reason` when it cannot be scored. Its section adds the weighted `parts`, the `checks` a pass also needs and the fail and pass `lines`. Quote it as the app's score.
 
 ## Sample
 
-`closed_trades` and each validation's `confidence`. Below about 30 closed trades, the trade-based tests (Monte Carlo, Trade Sequence, the per-trade parts of Hold-Out) describe a handful of outcomes. `data_sufficiency` in the summary section flags each annualized statistic. Leaves open: nothing can be concluded from a thin sample; the honest row is the count.
+`closed_trades` and each validation's `score.low_confidence`. Below about 30 closed trades, the trade-based tests (Monte Carlo, Trade Sequence, the per-trade parts of Hold-Out) describe a handful of outcomes. `data_sufficiency` in the summary section flags each annualized statistic. Leaves open: nothing can be concluded from a thin sample; the honest row is the count.
 
 ## Hold-Out
 
-Quote `split_date`, `sharpe_ratio` and `max_drawdown_pct` in-sample against out-of-sample with `change_pct`, `closed_trades` per half, `buy_hold_cagr_pct` per half, `average_degradation_pct`, `risk_assessment`. The service infers risk from how far out-of-sample fell short. Trap: one split; the out-of-sample half is also one period's market. Leaves open: whether the later half was a friendlier market (compare with its buy-and-hold CAGR) and whether the result repeats across more splits (Rolling Window, Walk Forward).
+Quote `split_date`, `sharpe_ratio` and `max_drawdown_pct` in-sample against out-of-sample with `change_pct`, `closed_trades` per half, `buy_hold_cagr_pct` per half. Trap: one split; the out-of-sample half is also one period's market. Leaves open: whether the later half was a friendlier market (compare with its buy-and-hold CAGR) and whether the result repeats across more splits (Rolling Window, Walk Forward).
 
 ## Rolling Window
 
@@ -16,7 +16,7 @@ Quote `profitable_windows`/`total_windows`, `windows_beating_buy_and_hold`, `ave
 
 ## Walk Forward
 
-Quote `walk_forward_efficiency_pct` (the service marks 50% as passing and flags above 100% as an anomaly to investigate), `stitched_oos` against `buy_and_hold_total_return_pct` on the same bars, `oos_profitable_windows`/`oos_total_windows`, each `battery` check (`combined_oos_profitable`, `wfe_pass`, `consistency`, `worst_window_drawdown`), `parameters_jumpy`, `risk_assessment`. The section's `param_stability` rows (values chosen per window, `spread`, `max_step`, `jumpy`) say whether the optimizer kept choosing the same region. Trap: a WFE above 100% means out-of-sample beat in-sample, which is luck or a trend the optimizer could not see, not strength. Leaves open: the parameter value to use (walk-forward-parameter-selection reads the same section).
+Quote `walk_forward_efficiency_pct` (50% is the common passing line), `stitched_oos` against `buy_and_hold_total_return_pct` on the same bars, `oos_profitable_windows`/`oos_total_windows`, `parameters_jumpy`. The section's `param_stability` rows (values chosen per window, `spread`, `max_step`, `jumpy`) say whether the optimizer kept choosing the same region. Trap: a WFE above 100% means out-of-sample beat in-sample, which is luck or a trend the optimizer could not see, not strength. Leaves open: the parameter value to use (walk-forward-parameter-selection reads the same section).
 
 ## Parameter Sensitivity
 
@@ -24,7 +24,7 @@ Quote `metric`, `baseline_metric`, `median_metric`, `best_metric`, `worst_metric
 
 ## Overfitting
 
-Quote `pbo_pct` (robust to 20, borderline 20 to 50, likely overfit from 50), `probability_oos_loss_pct`, `deflated_sharpe_ratio_pct` (survives deflation from 95, inconclusive 50 to 95, plausibly luck below 50), `probabilistic_sharpe_ratio_pct`, `baseline_sharpe_annualized` against `expected_max_sharpe_annualized`, `degradation_slope`, `trials_executed`, `min_track_record_met`, `min_backtest_length_met`, `risk_assessment`. Trap: the luck benchmark is this pool only; every change the user makes after reading it is a trial the number does not count. Leaves open: nothing about path risk or costs.
+Quote `pbo_pct` (at 50 and above, picking the in-sample winner was no better than a coin flip), `probability_oos_loss_pct`, `deflated_sharpe_ratio_pct` (above 95 the Sharpe stands after the deflation; below 50 a pool this size is expected to produce a Sharpe this high by chance), `probabilistic_sharpe_ratio_pct`, `baseline_sharpe_annualized` against `expected_max_sharpe_annualized`, `degradation_slope`, `trials_executed`, `min_track_record_met`, `min_backtest_length_met`. Trap: the benchmark is this pool only; every change the user makes after reading it is a trial the number does not count. Leaves open: nothing about path risk or costs.
 
 ## Monte Carlo
 
@@ -36,11 +36,11 @@ Quote `max_drawdown_percentile_rank`, `longest_losing_streak` and `longest_time_
 
 ## Cost Stress
 
-Quote `survives_1_5x`, `_2x`, `_3x`, `breakeven_cost_multiplier` (or its note), `net_profit_at_2x` and `_3x` against `baseline_net_profit`, `profit_change_per_1x_cost_pct`, `cost_sensitivity`, `stress_tolerance`. Trap: survival at 3x with a steep `profit_change_per_1x_cost_pct` is survival on a shrinking margin. Leaves open: whether the base costs are realistic for the user's venue (the trade analysis section's capacity figures).
+Quote `breakeven_cost_multiplier` (or its note), `net_profit_at_2x` and `_3x` against `baseline_net_profit`, `profit_change_per_1x_cost_pct`, `cost_sensitivity`. Trap: a profit still positive at 3x with a steep `profit_change_per_1x_cost_pct` is survival on a shrinking margin. Leaves open: whether the base costs are realistic for the user's venue (the trade analysis section's capacity figures).
 
 ## Execution Robustness
 
-Quote `tolerance_score` (100 means no effect; null with a note when the baseline Sharpe is about 0), `baseline_sharpe`, `avg_delayed_sharpe`, `worst_sharpe` with `worst_run_label`, `entry_sensitivity` against `exit_sensitivity`, `significance` and its p-value, `risk_level`. Trap: the delay is in bars; read it against the holding time (the section's `avg_hold_bars`). A strategy holding two bars with a one-bar delay has lost half its trade. Leaves open: whether the user's own execution is one bar late or two.
+Quote `baseline_sharpe`, `avg_delayed_sharpe`, `worst_sharpe` with `worst_run_label`, `significance` and its p-value; the section's per-run rows show whether late entries or late exits cost more. Trap: the delay is in bars; read it against the holding time (the section's `avg_hold_bars`). A strategy holding two bars with a one-bar delay has lost half its trade. Leaves open: whether the user's own execution is one bar late or two.
 
 ## Market Regime
 
@@ -52,8 +52,8 @@ Quote `total_return_pct_by_regime` for the five regimes and `total_return_spread
 |---|---|
 | Hold-Out fine, PBO high | The set values held in the later half, but so would many neighbours; the result is a region, not these numbers. Read Sensitivity's plateau. |
 | WFE passing, `parameters_jumpy` true | Re-optimizing worked by chasing; the user cannot pick one value from it. Walk-forward-parameter-selection or a wider plateau. |
-| Cost Stress survives 3x, Execution tolerance low, short holds | The profit is in the first bar after the signal; costs do not kill it but a late fill does. Execution is the risk, not fees. |
+| Cost Stress profitable at 3x, Execution delayed Sharpe far below baseline, short holds | The profit is in the first bar after the signal; costs do not kill it but a late fill does. Execution is the risk, not fees. |
 | Monte Carlo rank near 50, Trade Sequence drawdown rank low | The outcome is typical of its trades; the drawdown was a kind order. Plan for the p95 drawdown. |
 | Rolling `trend` weakening, Walk Forward later windows losing | The edge is fading through the period, in both tests. Regime timeline shows where. |
 | Regime spread large, Rolling consistency low | The strategy works in one condition and the windows without it lose. A gate is the test, not a verdict. |
-| Sensitivity worst far below baseline, Overfitting DSR high | The Sharpe survives the luck benchmark but a nearby setting breaks it; the pool was built around these values. |
+| Sensitivity worst far below baseline, Overfitting DSR high | The Sharpe stands after the deflation but a nearby setting breaks it; the pool was built around these values. |
