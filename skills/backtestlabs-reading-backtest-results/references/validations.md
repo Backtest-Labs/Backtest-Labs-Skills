@@ -6,7 +6,7 @@ Each validation that ran appears as an overview block under `tickers.<ticker>.va
 
 Resamples the closed trades with replacement into many equity paths. Answers: how wide is the range of outcomes these trades could have produced, and how deep could drawdowns get.
 
-Read: `actual_final_equity` against `median_final_equity` and the CI (`final_equity_ci_lower`, `_upper`, `ci_level_pct`); `final_equity_percentile_rank` (50 means the run sits at the median of its own resamples); `actual_max_drawdown_pct` against `median_max_drawdown_pct` and `max_drawdown_p5_pct` (5% of paths drew down deeper); the `probability_max_drawdown_over_N_pct` ladder (10 to 50).
+Read: `actual_final_equity` against `median_final_equity` and the CI (`final_equity_ci_lower`, `_upper`, `ci_level_pct`); `final_equity_percentile_rank` (50 means the run sits at the median of its own resamples); `actual_max_drawdown_pct` against `median_max_drawdown_pct` and `max_drawdown_p5_pct` (5% of paths drew down deeper); `probability_of_profit_pct` (paths ending above the starting capital) and `risk_of_ruin_pct` (paths that fell to half of it).
 
 Trap: the paths are built from the run's own closed-trade P&L; they say nothing about trades the strategy never took. Few trades give a wide CI by construction.
 
@@ -16,7 +16,7 @@ The "actual" figures are on that same closed-trade path, not the run's bar-by-ba
 
 Reorders the same closed trades without replacement, so every path ends at the same equity and only the order differs. Answers: how much of the drawdown, the losing streak and the time underwater was the luck of the order.
 
-Read: `max_drawdown_percentile_rank` (higher is milder than most orderings), `longest_losing_streak` and `longest_time_underwater` each with actual, median, p95 and percentile rank.
+Read: `max_drawdown_percentile_rank` (higher is milder than most orderings), `longest_losing_streak` and `longest_time_underwater` each with actual, median, p95 and percentile rank; `risk_of_ruin_pct`, the orderings that fell to half the starting capital.
 
 Trap: a run whose actual drawdown ranks near the p95 of its own orderings got a kind order; expect worse. The actual values are measured on the closed-trade step path, as in Monte Carlo (dividends excluded, open-position swings unseen), so they differ from the summary's drawdown and streaks measured on bar equity.
 
@@ -24,7 +24,7 @@ Trap: a run whose actual drawdown ranks near the p95 of its own orderings got a 
 
 Splits the period into an earlier in-sample and a later out-of-sample part (split 0.5, 0.6 or 0.7) and runs each on its own. Answers: did it keep working in the later part.
 
-Read: `split_date`; for Sharpe, CAGR, max drawdown and win rate the `in_sample`, `out_of_sample` and `change_pct` (relative to in-sample; negative is worse out of sample, the drawdown's too); `closed_trades` in each part (a thin out-of-sample count makes every out-of-sample figure tentative); `buy_hold_cagr_pct` per part.
+Read: `split_date`; for Sharpe, CAGR, max drawdown and win rate the `in_sample` and `out_of_sample` values; `cagr_change_pp`, the out-of-sample CAGR less the in-sample one; `closed_trades` in each part (a thin out-of-sample count makes every out-of-sample figure tentative); `buy_hold_cagr_pct` per part.
 
 Trap: a better out-of-sample half can be a friendlier market, not a better strategy; read it beside `buy_hold_cagr_pct` for the same halves.
 
@@ -48,9 +48,9 @@ Trap: rolling windows overlap, so one good stretch lifts several windows; non-ov
 
 ## Cost Stress (`cost_stress`)
 
-Scales commission and slippage from 1x to 3x and re-runs. Answers: how much cost assumption the profit can absorb.
+Scales commission and slippage, and with margin on margin interest and short borrow cost, from 1x to 3x and re-runs. Answers: how much cost assumption the profit can absorb.
 
-Read: `breakeven_cost_multiplier` (null with a note when still profitable at 3x, or when unprofitable at 1x), `baseline_net_profit`, `net_profit_at_2x` and `_3x`, `sharpe_ratio_at_2x`, `max_drawdown_pct_at_2x`, `profit_change_per_1x_cost_pct` (least-squares change of net profit per 1x of costs, relative to baseline) and `cost_sensitivity`.
+Read: `breakeven_cost_multiplier` (null with a note when still profitable at 3x, or when unprofitable at 1x), `baseline_net_profit`, `net_profit_at_2x` and `_3x`, `sharpe_ratio_at_2x`, `max_drawdown_pct_at_2x` and `profit_change_per_1x_cost_pct` (least-squares change of net profit per 1x of costs, relative to baseline).
 
 Trap: a profit still positive at 3x with `profit_change_per_1x_cost_pct` near -25 means a quarter of the profit per cost step; the strategy survives, thinner each step.
 
@@ -58,7 +58,7 @@ Trap: a profit still positive at 3x with `profit_change_per_1x_cost_pct` near -2
 
 Re-runs with entry and exit fills delayed one to three bars, separately and together. Answers: does the edge depend on getting filled on the bar after the signal.
 
-Read: `baseline_sharpe`, `avg_delayed_sharpe`, `worst_sharpe` with `worst_run_label`, `best_sharpe`, baseline and worst-run total return, `significance` with its p-value. The full section adds the per-run rows, which show whether late entries or late exits cost more, and the worst single trade's impact.
+Read: `baseline_sharpe`, `avg_delayed_sharpe`, `worst_sharpe` with `worst_run_label`, `best_sharpe`, baseline and worst-run total return, `significance` with its p-value. `entries_late_avg_sharpe`, `exits_late_avg_sharpe` and `whole_trade_late_avg_sharpe` show whether late entries or late exits cost more. The full section adds the per-run rows and the worst single trade's impact.
 
 Trap: a short average holding period (`avg_hold_bars` in the section) makes a one-bar delay a large fraction of the trade; read the delay against the holding time.
 

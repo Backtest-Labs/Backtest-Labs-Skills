@@ -14,7 +14,7 @@ Follow the order. Each step is one call; stop early when the user's question is 
 1. **Find the run.** `list_runs` lists the most recent completed runs, newest first, as many as the plan keeps, with per-ticker headline stats. Use the run the user names, else the newest. Older runs are gone.
 2. **Validity gate** with `get_results` and the run id only. Before any metric, read `warnings` (dropped tickers, benchmarks that failed or started late, validations refused or skipped and why), each ticker's `coverage` (traded bars against period bars), and under `run.validations` which validations ran for which tickers. A late-starting benchmark makes the excess return a comparison over different periods; say so.
 3. **Headline per ticker** from the overview: total return against the benchmark's (`excess_return_pp`), CAGR, max drawdown and its longest stretch, Sharpe, Sortino, Calmar, closed trades, win rate, profit factor, payoff ratio, expectancy, cost drag, average leverage, final equity.
-4. **The summary section** (`section` `summary`) for what the overview leaves out: gross against net return and the four drag lines (commission, slippage, borrow, interest); winning, losing and breakeven trades, average and largest win and loss, streaks, SQN, P&L standard deviation; `data_sufficiency`, which says whether enough bars exist for each annualized statistic; the drawdown distribution (mean, median and 95th percentile depth and duration); dividends; turnover; margin calls.
+4. **The summary section** (`section` `summary`) for what the overview leaves out: gross against net return and the four drag lines (commission, slippage, borrow, interest); winning, losing and breakeven trades, average and largest win and loss, streaks, SQN, P&L standard deviation; `data_sufficiency`, the number of bar returns behind the annualized statistics; the drawdown figures over every bar (95th percentile depth, tail average, time underwater, ulcer index); dividends; turnover; margin calls.
 5. **Periodic returns** for concentration: which years and months carried the return, how many lost, whether one month holds most of the P&L.
 6. **Drawdowns** for the ten deepest underwater periods with dates, depth, duration and whether one is ongoing.
 7. **Trade analysis** for holding periods (hours, first entry to final exit) and capacity (fill size against the ticker's average daily volume, or 24-hour traded value for crypto).
@@ -28,8 +28,8 @@ Follow the order. Each step is one call; stop early when the user's question is 
 
 ## Traps
 
-- **Annualized statistics on short or intraday runs.** `data_sufficiency` in the summary section says which are stable. Volatility and Sharpe on 4h bars are annualized by bars per day times the base; compare only runs on the same interval.
-- **Sharpe against the trade count.** Sharpe is computed from bar returns and `data_sufficiency` judges that sample; it can be stable on hundreds of bars while a handful of trades decided the sign. Whether the trades support the expectancy is `sqn`'s question (the t-statistic of the average trade); quote the closed-trade count and SQN beside the Sharpe.
+- **Annualized statistics on short or intraday runs.** They scale the period to a full year, so a few days of bars can give a very large figure; `data_sufficiency.data_points` in the summary section is the number of bar returns behind them. Volatility and Sharpe on 4h bars are annualized by bars per day times the base; compare only runs on the same interval.
+- **Sharpe against the trade count.** Sharpe is computed from bar returns, so it can rest on hundreds of bars while a handful of trades decided the sign. Whether the trades support the expectancy is `sqn`'s question (the t-statistic of the average trade); quote the closed-trade count and SQN beside the Sharpe.
 - **Win rate against expectancy.** A 65% win rate with a payoff ratio below 1 can still lose; expectancy (average P&L per closed trade) and profit factor carry the sign.
 - **Profit factor carried by one trade.** Compare `largest_win` with `total_pnl`; a run whose largest win is most of its P&L is one trade, not an edge. The 999.99 cap and the null with note mean no losing trade.
 - **One year carrying the return.** Periodic returns with one strong year and flat or negative others is a single regime, not a strategy that works across them.
@@ -49,6 +49,7 @@ Follow the order. Each step is one call; stop early when the user's question is 
 | Good headline numbers, few validations ran, or the user asks "does it hold up" | robustness-audit |
 | Parameter sensitivity spikes; "which period is best" | walk-forward-parameter-selection |
 | The user wants to run it elsewhere | porting-and-exporting-code |
+| The user wants to run it forward on live prices | paper-trading-a-strategy |
 | A metric looks wrong against the trade count or costs | check the summary section's gross against net and the drag lines first |
 
 ## Report template (review mode)
@@ -58,7 +59,7 @@ Run: <strategy name>, <tickers> vs <benchmarks>, <interval>, <period>; <warnings
 Validity: coverage <traded/period bars per ticker>; validations that ran: <list>; skipped: <list with reason>
 <ticker>:
   Return <x>% (buy and hold <y>%, <excess> pp); CAGR <x>%; max drawdown <x>% (<days> days, <ongoing?>)
-  Sharpe <x> / Sortino <x> / Calmar <x>; volatility <x>%; <data sufficiency notes>
+  Sharpe <x> / Sortino <x> / Calmar <x>; volatility <x>%; from <n> bar returns
   <n> closed trades: win rate <x>%, profit factor <x>, payoff <x>, expectancy <money>, SQN <x>; streaks <w>/<l>
   Costs: gross <x>% to net <x>%; <largest drag line>
   Concentration: <best year share of P&L>, <losing years>; <top n trades = x% of total P&L>

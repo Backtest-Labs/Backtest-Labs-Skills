@@ -34,10 +34,11 @@
 | `period` | `{"start": ..., "end": ...}`, both given, each a date (`YYYY-MM-DD`) or a date and time. | Never. | The time range the trades are measured over. |
 | `commission` | Money per closed trade, entry and exit together; zero or above. | Never. Cost Stress needs it or `slippage` above zero when the file has no costs. | The commission of every closed trade when the file gives one on each (the user's value replaces the file's, and a net P&L of the file's own moves by the difference); otherwise of the closed trades the file gives none for. |
 | `slippage` | Money per closed trade, entry and exit together; zero or above. | Never. | Set on the trades as commission is. It changes no P&L unless the file deducts its own slippage beside its prices. |
+| `rolling_metrics_window` | 3, 6 or 12, in months. | Never. Without it, 6 for a period of a year or longer (up to a week short counts), 3 for a shorter one, and 6 for trades with no dates. | How far back each point of the rolling metrics looks. |
 | `versions_tried` | A whole number from 1 to 1,000,000,000. | Never. | How many versions of the strategy the user tested before choosing this one, counting every change to its rules or settings. It gives the headline its Deflated Sharpe and changes nothing else. Ask the user; leave it out when they give no number, and never estimate it. |
 | `symbols` | `{"<file symbol>": "<ticker>" or null}`; the file symbol is `""` for a file that names none. | Never. Market Regime, buy and hold and valuing on price data need a ticker. | Which ticker's price data a file symbol is valued on; `null` unmatches a wrong match. |
 | `point_values` | `{"<file symbol>": <number above zero>}`. | A trade's P&L has to be worked out from prices and no point value is known. Listed under `needed.point_values`. | The money a one-point price move is worth for the symbol (futures and other contracts). |
-| `columns` | `{"sheet": n, "header_row": n, "mapping": {"<field>": [column positions]}}`, all three given. | A table whose column names make up no trade list. | Which column holds each trade field. |
+| `columns` | `{"sheet": n, "header_row": n, "mapping": {"<field>": [column positions]}}`, all three given; `sides` (`{"<value>": "long" | "short" | "none"}`, none leaving those rows out) when `import.columns.sides` lists side values it does not know. | A table whose column names make up no trade list. | Which column holds each trade field. |
 
 ## Tickers
 
@@ -45,7 +46,7 @@ A ticker is written as Backtest Labs stores it: a stock symbol such as `AAPL`, o
 
 ## Columns
 
-`import.columns` is set for a file read by its column names: it shows the header and the first rows, and the columns found by name. The fields a mapping names are `symbol`, `side`, `quantity`, `entry_time`, `exit_time`, `entry_price`, `exit_price`, `pnl`, `commission`, `swap`, `mae` and `mfe` for one trade per row, and `time` and `price` (a fill's) and `amount` (its cash amount) for one execution per row. A time field takes up to two columns (a date and a time); commission takes any number, which are summed. A trade list needs a P&L column, or an entry price, an exit price, a quantity and a side. Write `columns` from `import.columns`: its `sheet`, its `header_row` and its `mapping` with the positions the user corrects, and nothing else of it (`layout`, `headers` and `sample_rows` are refused).
+`import.columns` is set for a file read by its column names: it shows the header and the first rows, and the columns found by name. The fields a mapping names are `symbol`, `side`, `quantity`, `entry_time`, `exit_time`, `entry_price`, `exit_price`, `pnl`, `pnl_fraction` (P&L as a fraction, 1 = 100%), `commission`, `swap`, `mae` and `mfe` for one trade per row, and `time` and `price` (a fill's) and `amount` (its cash amount) for one execution per row. A time field takes up to two columns (a date and a time); commission takes any number, which are summed. A trade list needs a P&L column, or an entry price, an exit price, a quantity and a side. Write `columns` from `import.columns`: its `sheet`, its `header_row` and its `mapping` with the positions the user corrects, and nothing else of it (`layout`, `headers` and `sample_rows` are refused).
 
 ## What is never guessed
 

@@ -8,7 +8,7 @@ The header, warm-up note and usage comments are part of the file; deliver them.
 
 ## Refusals
 
-Every language: the portfolio nodes (`portfolio_value`, `cash_balance`, `drawdown`, `exposure`, `position_count`, `risk_per_trade`: generated code has no running portfolio) and a Numeric Value in percent mode. Pine only: `candlestick` and `bars` (multi-pattern bundling not implemented in Pine; Python exports them), a Dividend or Earnings Event whose Offset Days is not 0 (Pine fires on the event bar itself), a Support and Resistance wire from level 2 or higher. Found while generating: a Math formula or Transform setting Pine cannot express, and a Capture node triggered by a series. The tool names each node and the reason.
+Every language: the portfolio nodes (`portfolio_value`, `cash_balance`, `drawdown`, `exposure`, `position_count`, `risk_per_trade`: generated code has no running portfolio) and a Numeric Value in percent of equity, cash or initial capital (percent of a wired input exports). Pine only: `candlestick` and `bars` (multi-pattern bundling not implemented in Pine; Python exports them), a Dividend or Earnings Event whose Offset Days is not 0 (Pine fires on the event bar itself), a Support and Resistance wire from level 2 or higher. Found while generating: a Math formula or Transform setting Pine cannot express, and a Capture node triggered by a series. The tool names each node and the reason.
 
 ## Parity: engine, TA-Lib, Pine
 
@@ -22,6 +22,7 @@ The engine's indicator math tracks TA-Lib. The Python export uses TA-Lib (or the
 | Donchian Channels | the engine compares the close with the previous bar's channel | a script comparing with the current channel never signals on a breakout bar |
 | Crossings | engine: `A[t] > B[t]` and `A[t-1] <= B[t-1]` | `ta.crossover` is the same strictness; a script using `>=` or a two-bar confirmation differs |
 | Patterns (Candlestick, Bars) | classification follows the TradingView built-in conventions, not TA-Lib's | Pine export refused for these nodes; Python exports them |
+| Fundamentals nodes (Valuation, Growth, Profitability, Financial Health, Financials) | the platform counts a filed figure from the trading day after its SEC filing date | the Pine export builds them from TradingView's own financial data, new on the bar where the next fiscal period begins, so a value changes on a different bar and can differ from the as-filed figure |
 
 ## Timing
 

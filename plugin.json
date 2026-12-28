@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "backtestlabs",
-  "version": "0.3.3",
-  "description": "Build, backtest, diagnose, validate and export trading strategies with the Backtest Labs MCP server: eight skills that chain its tools into complete workflows.",
+  "version": "0.4.0",
+  "description": "Build, backtest, paper trade, diagnose, validate and export trading strategies with the Backtest Labs MCP server: nine skills that chain its tools into complete workflows.",
   "author": {
     "name": "Backtest Labs",
     "url": "https://www.backtestlabs.com"
@@ -13,6 +13,7 @@
     "backtesting",
     "trading strategies",
     "strategy validation",
+    "paper trading",
     "walk-forward",
     "monte carlo",
     "overfitting",

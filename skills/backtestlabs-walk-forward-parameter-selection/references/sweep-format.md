@@ -19,7 +19,7 @@ Both validations name a parameter by the node's `id` in the graph and a key from
 }
 ```
 
-- `selectedParams`: at least one, at most two, each parameter once. `min` no greater than `max`, both inside the key's tunable range. `steps` 1 to 5: the values tried from min to max (1 tries min alone). The check fills in a `label`.
+- `selectedParams`: one or two, each parameter once; with none Walk Forward does not run. `min` no greater than `max`, both inside the key's tunable range. `steps` 1 to 5: the values tried from min to max (1 tries min alone). The check fills in a `label`.
 - Every value tried, with the node's other settings, must keep the node's rules between its own fields: a crossover's fast period below its slow one for every pair of swept values, oversold below overbought. A sweep that breaks one is a run problem naming it.
 - `mode` `rolling`: `numRuns` 10 to 25; `anchored`: 10 to 12 (the in-sample always starts at the beginning). `oosPercent` 10 to 40.
 - `objective`: `car_mdd` (CAGR over max drawdown), `sharpe`, `profit_factor`, `cagr`.
@@ -44,7 +44,7 @@ Both validations name a parameter by the node's `id` in the graph and a key from
 }
 ```
 
-- `parameterScope` `selected` needs at least one entry; `all` sweeps every parameter that resolves and needs an empty list.
+- `parameterScope` `selected` varies the entries listed, and with none Sensitivity does not run; `all` sweeps every parameter that resolves and needs an empty list.
 - `variationPercent` 5 to 50: how far each parameter is moved above and below its set value; above 25 the service calls it a broad stress rather than a neighbourhood. `variationsPerParam` 2, 4 or 6 levels.
 - `surfaceAxes` `manual` names two different swept parameters; `auto` takes the two most sensitive after ranking. `surfaceGridSize` 3 or 5.
 - `rankMetric`: `sharpe`, `sortino`, `profit_factor`, `total_return`. The Walk Forward objective `car_mdd` has no Sensitivity counterpart; use `sharpe` beside it.

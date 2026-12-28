@@ -26,6 +26,7 @@ Stock intraday bars are counted from the 09:30 ET open: a 1h interval has seven 
 | `risk_anchor` | `fixed_percentage`, percent 2 | the unit of R multiples, MAE and MFE; analytics only, it never closes a trade |
 | `risk_free_rate` | `auto` (0% crypto, 2% stocks) | what Sharpe and Sortino subtract |
 | `annualization_base` | `auto` (365 crypto, 252 stocks) | periods a year; intraday multiplies by bars per day |
+| `rolling_metrics_window` | `auto` | months each point of the rolling metrics is measured over: 3, 6 or 12. `auto` is 6 for a backtest of a year or longer and 3 for a shorter one. A backtest no longer than the window has no rolling metrics |
 
 ## Execution
 
@@ -35,7 +36,7 @@ Stock intraday bars are counted from the 09:30 ET open: a 1h interval has seven 
 | `slippage` | `volume_based`, 0.05 | 0.05% half-spread always paid, plus impact: 0.03% at 5% participation, logarithmic past it, capped at 0.75% |
 | `margin` | disabled | enabling allows borrowing up to `leverage_ratio` and short sales; `call_threshold` at or above `maintenance_requirement`; maintenance below 100 / leverage |
 | `holding_periods` | 0 (none) | Min Hold refuses earlier exits; Max Hold closes at the open of the first bar it has elapsed |
-| `risk_management.delisting_behavior` | `hold_last_price` | what happens to a position whose ticker stops trading |
+| `risk_management.delisting_behavior` | `hold_last_price` | carried in the document; no run reads it |
 | `features.drip_enabled` | true | dividends buy more shares (stocks only) |
 
 Fills are at the next bar's open after the signal bar. A signal on the last bar is dropped. Consecutive Buy signals without a Sell merge into one position with a weighted average entry.
@@ -48,7 +49,7 @@ Fills are at the next bar's open after the signal bar. A signal on the last bar 
 
 ## Validations in the skeleton
 
-On by default: `monteCarlo` (1000 simulations, 0.95), `tradeSequence` (1000 permutations), `marketRegime`, `holdOut` (split 0.5), `rollingWindow` (5 rolling windows), `costStress`. Off by default: `parameterSensitivity`, `overfitting`, `walkForward`, `executionRobustness`. A validation the plan lacks is switched off on save; `get_account.validations.available` lists what runs.
+On by default: `monteCarlo` (1000 simulations, 0.95), `tradeSequence` (1000 permutations), `marketRegime`, `holdOut` (split 0.5), `rollingWindow` (5 rolling windows), `costStress`, `parameterSensitivity`, `overfitting`, `executionRobustness`, `walkForward`. All ten are on. `walkForward` runs once its `selectedParams` names a parameter; with none it stays on, has no run problem and the backtest runs without it. A validation the plan lacks is switched off on save; `get_account.validations.available` lists what runs.
 
 ## What the plan trims on save
 

@@ -12,7 +12,7 @@
 
 ## Input contract
 
-A pandas DataFrame with lowercase columns `open`, `high`, `low`, `close`, `volume`, a `DatetimeIndex`, sorted ascending by date. One row per bar, built the way the platform built the run's bars; the README's "The data the backtest ran on" section states which:
+A pandas DataFrame with lowercase columns `open`, `high`, `low`, `close`, `volume`, a `DatetimeIndex`, sorted ascending by date. One row per bar, built the way the platform built the run's bars; the README's "The data the backtest ran on" section states which. A strategy with a Valuation, Growth, Profitability, Financial Health or Financials node also reads one `fundamental__...` column per metric, listed in the README's "Fundamentals columns" section; `add_fundamental_column(df, column, values, trading_day_timezone)` in `data_formatter_example.py` places a metric's filed values on the bars. The bars:
 
 - **Stock intraday** (`1m` to `30m`): the vendor's bars inside the session, regular hours 09:30 to 16:00 ET or, on all hours, every hour the feed trades (08:00 to 17:00 ET before 7 December 2026).
 - **Stock `1h`, `2h`, `4h`, `12h`**: counted from the session open and labelled with their start, so a regular-hours day has 1h bars at 09:30, 10:30 ... 15:30, 4h bars at 09:30 and 13:30 (the second ends at the close) and one 12h bar at 09:30; all hours are counted from 20:00 ET the evening before. A pandas resample anchored at midnight builds different bars and different indicator values. `to_session_bars` in the formatter builds them from 30-minute bars.
@@ -32,7 +32,7 @@ buy_signals = signals['buy_signal']
 sell_signals = signals['sell_signal']
 ```
 
-The formatter's `validate` raises a `ValueError` naming the missing columns or the wrong index type; the three loaders lowercase the columns, set the datetime index and sort. Its `__main__` prints the three usage lines.
+The formatter's `validate` raises a `ValueError` naming the missing columns or the wrong index type; the three loaders lowercase the columns, set the datetime index and sort. Its `__main__` prints usage examples.
 
 ## Output contract
 

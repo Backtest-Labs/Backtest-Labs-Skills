@@ -38,7 +38,7 @@ The ranking metric is Sharpe for Sensitivity and Overfitting, and the Walk Forwa
 
 ## Plan gating
 
-`get_account.validations.available` lists what runs. A validation the plan lacks is switched off on save and named in `run_backtest.validations_removed_by_plan`. The scorecard lists the validations that did not run with the reason.
+`get_account.validations.available` lists what runs. A validation the plan lacks is switched off on save and named in `run_backtest.validations_removed_by_plan`. Before the start, `run_backtest` with `check_only` true lists the validations the run would go without in `validations_not_run`, each with its reason. The scorecard lists the validations that did not run with the reason.
 
 ## Rolling window mode
 

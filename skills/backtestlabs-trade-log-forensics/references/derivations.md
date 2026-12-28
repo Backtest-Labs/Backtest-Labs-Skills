@@ -1,6 +1,6 @@
 # Derivations from the trade log
 
-`get_trades` columns: `chain_id`, `trade_id`, `ticker`, `action`, `timestamp`, `quantity`, `price`, `order_type`, `commission`, `slippage`, `realized_pnl`, `pnl_pct`, `r_multiple`, `holding_period_hours`, `mae_value`, `mfe_value`. Money is in the run's quote currency.
+`get_trades` columns: `chain_id`, `trade_id`, `ticker`, `action`, `timestamp`, `quantity`, `price`, `order_type`, `commission`, `slippage`, `borrow_cost`, `split_factor`, `realized_pnl`, `pnl_pct`, `r_multiple`, `holding_period_hours`, `mae_value`, `mfe_value`, `setting`, `setting_value`. Money is in the run's quote currency.
 
 ## Row kinds
 
@@ -10,10 +10,13 @@
 | SELL, SHORT_COVER | closing fill | all fields; `realized_pnl` is the net P&L of the units closed: the fill prices already carry slippage, and the exit commission plus the entry commission's share for those units are subtracted. The `commission` and `slippage` columns show what was paid; they are not to be subtracted again |
 | DRIP | dividend reinvested into shares, on its position's chain | quantity (shares bought), price; `realized_pnl` 0 |
 | DIVIDEND_CASH, DIVIDEND_IN_LIEU | dividend received, or paid on a short (negative); `chain_id` `<TICKER>_DIVIDENDS` | quantity (shares held or short), price (per share), `realized_pnl` |
-| MARGIN_INTEREST, SHORT_BORROW_COST | carrying cost charged; empty `chain_id` | `realized_pnl` negative |
+| MARGIN_INTEREST | margin interest charged; empty `chain_id` | `realized_pnl` negative |
+| SHORT_BORROW_COST | short borrow cost charged; empty `chain_id` | `borrow_cost`; `realized_pnl` empty, because the SHORT_COVER rows that close the short already carry the charge in theirs |
+| SPLIT | stock split, on its position's chain | `split_factor` (new shares per share held); price 0; `realized_pnl` the P&L of a fractional share paid out in cash, 0 when the split left none |
 | MARGIN_CALL | the position fell below the call level, no fill | price |
+| RUN | one fact about the run (its period, interval, starting capital and other settings); a backtest's log only | `setting`, `setting_value` |
 
-Rows are ordered by chain, then time; rows outside a numbered chain come first. Rows are paginated 200 at a time: fetch every page.
+RUN rows come first; the rest are ordered by chain, then time, with rows outside a numbered chain first. Rows are paginated 200 at a time: fetch every page.
 
 A chain `<TICKER>_n` is one position: consecutive entries in the same direction merge, so a chain can hold several entry fills and one or more closing fills. The closing fill's `realized_pnl` and excursions are against the weighted average entry of the units it closes: a partial exit's `mae_value` and `mfe_value` are the share of the position's excursion that belongs to the units it closed, so the per-fill formulas below hold on every row.
 
@@ -48,15 +51,15 @@ cost_share      = chain_cost / |gross_chain_pnl|                              (g
 legs            = count of entry fills
 ```
 
-Check on any run: sum(realized_pnl) over every P&L row (closing fills, dividends, carrying costs) equals the summary's `total_pnl`, and starting cash plus that sum plus reinvested dividends equals `final_equity`. If a derivation needs costs subtracted again to reconcile, it is wrong.
+Check on any run: sum(realized_pnl) over the closing fills equals the summary's `total_pnl` (dividend and margin interest rows are not in it), and starting cash plus sum(realized_pnl) over every row plus reinvested dividends equals `final_equity`. If a derivation needs costs subtracted again to reconcile, it is wrong.
 
 ## Aggregates
 
 ```
 gross_profit    = sum(realized_pnl where realized_pnl > 0)          (net winners)
 gross_loss      = |sum(realized_pnl where realized_pnl < 0)|        (net losers)
-total_cost      = sum(commission + slippage) over all fills + |carrying-cost rows|
-zero_cost_pnl   = sum(realized_pnl over closing fills) + sum(commission + slippage over all fills)
+total_cost      = sum(commission + slippage) over all fills + sum(borrow_cost) + |sum(realized_pnl over MARGIN_INTEREST rows)|
+zero_cost_pnl   = sum(realized_pnl over closing fills) + sum(commission + slippage over all fills) + sum(borrow_cost)
 cost_over_edge  = total_cost / zero_cost_pnl                        (zero_cost_pnl > 0: the share of the gross edge the costs took)
 loss_streak     = longest run of consecutive closing fills with realized_pnl < 0, in trade_id order
 ```

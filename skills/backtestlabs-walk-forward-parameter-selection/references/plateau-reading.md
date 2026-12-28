@@ -11,11 +11,11 @@ Reading:
 1. List the chosen values in window order. A value chosen in most windows, with neighbours chosen in the rest, is a region. Values spread across the whole sweep range mean the optimizer found nothing stable; no single value is supported and the honest answer is that. `jumpy` is the service's own flag (a step of more than half the sweep range between two windows); read it beside the values, since one outlying window trips it while nine agreeing windows still make a region.
 2. Per-window `wfe_pct` sliding downhill across windows means the edge is fading, whatever the overall WFE.
 3. `oos_fills` low in a window makes that window's return a coin flip; weight it accordingly.
-4. The overview's `walk_forward_efficiency_pct` is annualized out-of-sample return over annualized in-sample return across the stitched track; the service's passing line is 50%, and above 100% is flagged as an anomaly. `stitched_oos` against `buy_and_hold_total_return_pct` on the same bars is the live-like comparison.
+4. The overview's `walk_forward_efficiency_pct` is annualized out-of-sample return over annualized in-sample return across the stitched track; 100% means the out-of-sample windows earned at the in-sample yearly rate, and above 100% is flagged as an anomaly. `stitched_oos` against `buy_and_hold_total_return_pct` on the same bars is the live-like comparison.
 
 ## Parameter Sensitivity section (section `parameter_sensitivity`)
 
-`parameters`, one per swept parameter: `rank`, `baseline_value`, `variation_statistics` (`realized_min`, `realized_max`, `median`, `best`, `worst`, `range`, `median_absolute_deviation`, `max_adverse_delta`, `max_favorable_delta`, `completed_points`), and `points`: each with `requested_variation_pct`, `realized_value`, `metric_value`, `closed_trades`, `status` (completed, unchanged value, invalid, no trades, failed) and `reason`.
+`parameters`, one per swept parameter: `rank`, `baseline_value`, `variation_statistics` (`realized_min`, `realized_max`, `median`, `best`, `worst`, `range`, `median_absolute_deviation`, `max_adverse_delta`, `max_favorable_delta`, `completed_points`), and `points`: each with `requested_variation_pct`, `realized_value`, `metric_value`, `closed_trades`, `status` (`completed`, `no_unique_value`, `invalid`, `no_trades`, `failed`) and `reason`.
 
 `surface`: `param1` and `param2` with their `values`, and `cells` with `p1`, `p2`, `metric_value`, `status`.
 

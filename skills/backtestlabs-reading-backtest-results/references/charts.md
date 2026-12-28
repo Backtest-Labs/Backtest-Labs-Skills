@@ -15,7 +15,7 @@
 | Steady edge or a few big trades | `trade_distribution` | `net_pnl_cumulative` |
 | Entry and exit quality per trade | `trade_distribution` | `mae_mfe` (percent of entry, winners and losers apart) |
 | Shape of trade P&L | `trade_distribution` | `pnl_histogram` |
-| Does the exit weekday matter | `trade_distribution` | `day_of_week` (average R by exit weekday) |
+| Does the exit weekday matter | `trade_distribution` | `day_of_week` (average R by exit weekday); an intraday run has `hour_day_heatmap` (by exit time and weekday) in its place |
 | Did holding longer pay | `trade_distribution` | `duration_vs_payoff` |
 | How long are winners held against losers | `trade_distribution` | `holding_period_distribution` |
 | Is the Sharpe stable over time | `rolling_metrics` | `rolling_sharpe` |
