@@ -35,7 +35,7 @@ Follow the order. Each step is one call; stop early when the user's question is 
 - **One year carrying the return.** Periodic returns with one strong year and flat or negative others is a single regime, not a strategy that works across them.
 - **A few trades carrying the return.** When the top few closing fills sum to all of `total_pnl` or more, the rest of the trades lost money together; say how many trades the profit rests on.
 - **Hold-out halves against the whole.** Each half is a separate backtest from a flat start, so a trade open across the split is cut and never re-entered; the whole run's CAGR can differ from both halves'. Check the log for a position open on `split_date` before reading the gap as degradation.
-- **Monte Carlo and Trade Sequence actuals.** Their "actual" figures sit on the closed-trade step path, dividends excluded and open-position swings unseen, so they differ from the summary's equity and drawdown by design.
+- **Monte Carlo and Trade Sequence actuals.** Their "actual" figures sit on the closed-trade step path, open-position swings unseen, so they differ from the summary's equity and drawdown by design.
 - **Exposure against time in market.** `average_leverage` of 0.4 means the account was 40% invested on average; a return of 20% on 40% exposure is a different edge than 20% fully invested. The exposure chart shows when.
 - **Benchmarks from the same starting cash.** `final_value` under a benchmark is buy and hold from the same cash on the same period; a late-starting benchmark has a shorter period, flagged in `warnings`.
 - **Drawdown in money against percent.** `max_drawdown_value` can fall on another bar than `max_drawdown_pct`; quote the one the question asks for.

@@ -124,7 +124,7 @@ The Buy node's signal feeds a Capture node, which stores the close of the signal
  "groups":[]}
 ```
 
-To keep a signal exit as well, feed this Or's output and the exit signal into a second Or that drives the Sell. A Trailing Stop node takes no `data_in`: it trails the running high on its own and its signal joins the Or the same way.
+To keep a signal exit as well, feed this Or's output and the exit signal into a second Or that drives the Sell. A Trailing Stop node needs no `data_in`: it trails the high since entry on its own and its signal joins the Or the same way.
 
 ## 7. A formula entry (internal bar strength)
 

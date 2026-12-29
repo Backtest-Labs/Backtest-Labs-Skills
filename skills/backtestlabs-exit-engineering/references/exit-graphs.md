@@ -52,7 +52,7 @@ Profit Target config: `{"target_type":"percentage","target_value":<t>,"atr_perio
 
 ## Trailing stop
 
-No reference input. `{"trail_type":"percentage","trail_value":<d>,"atr_period":null,"direction":"long"}`; its `out0` joins the Or like a stop. The level is the running high minus the distance and only tightens; direction `long` tracks the highest high.
+No reference input. `{"trail_type":"percentage","trail_value":<d>,"atr_period":null,"direction":"long"}`; its `out0` joins the Or like a stop. The level is the high since entry minus the distance and only tightens; direction `long` tracks the highest high.
 
 ## ATR distances
 

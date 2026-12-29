@@ -1,14 +1,4 @@
-# Pine export and parity
-
-## The Pine export
-
-`export_code` with `language` `pine` answers the signal file (`<strategy>_buysell_signals.pine`, or one per signal type) and `README.txt`. The script is an **indicator**, not a `strategy()`: it computes the strategy's conditions with `ta.*` and `math.*`, plots `buySignal` and `sellSignal` with `plotshape` (buy below the bar, sell above), and declares `alertcondition` for each, titled `<strategy> Buy` and `<strategy> Sell`. `overlay` is true when the strategy's indicators draw on price. It places no orders, so TradingView's strategy tester does not apply; the user adds it to a chart and creates alerts from the two alert conditions, set to **Once Per Bar Close** so they fire on the confirmed bar and not intrabar on the forming one.
-
-The header, warm-up note and usage comments are part of the file; deliver them.
-
-## Refusals
-
-Every language: the portfolio nodes (`portfolio_value`, `cash_balance`, `drawdown`, `exposure`, `position_count`, `risk_per_trade`: generated code has no running portfolio) and a Numeric Value in percent of equity, cash or initial capital (percent of a wired input exports). Pine only: `candlestick` and `bars` (multi-pattern bundling not implemented in Pine; Python exports them), a Dividend or Earnings Event whose Offset Days is not 0 (Pine fires on the event bar itself), a Support and Resistance wire from level 2 or higher. Found while generating: a Math formula or Transform setting Pine cannot express, and a Capture node triggered by a series. The tool names each node and the reason.
+# Parity
 
 ## Parity: engine, TA-Lib, Pine
 

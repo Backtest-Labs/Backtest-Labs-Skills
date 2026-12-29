@@ -36,7 +36,7 @@ Stock intraday bars are counted from the 09:30 ET open: a 1h interval has seven 
 | `slippage` | `volume_based`, 0.05 | 0.05% half-spread always paid, plus impact: 0.03% at 5% participation, logarithmic past it, capped at 0.75% |
 | `margin` | disabled | enabling allows borrowing up to `leverage_ratio` and short sales; `call_threshold` at or above `maintenance_requirement`; maintenance below 100 / leverage |
 | `holding_periods` | 0 (none) | Min Hold refuses earlier exits; Max Hold closes at the open of the first bar it has elapsed |
-| `risk_management.delisting_behavior` | `hold_last_price` | carried in the document; no run reads it |
+| `risk_management.delisting_behavior` | `hold_last_price` | has no effect; an open position is valued at the ticker's last price |
 | `features.drip_enabled` | true | dividends buy more shares (stocks only) |
 
 Fills are at the next bar's open after the signal bar. A signal on the last bar is dropped. Consecutive Buy signals without a Sell merge into one position with a weighted average entry.

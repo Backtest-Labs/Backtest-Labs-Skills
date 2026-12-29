@@ -20,24 +20,25 @@ RUN rows come first; the rest are ordered by chain, then time, with rows outside
 
 A chain `<TICKER>_n` is one position: consecutive entries in the same direction merge, so a chain can hold several entry fills and one or more closing fills. The closing fill's `realized_pnl` and excursions are against the weighted average entry of the units it closes: a partial exit's `mae_value` and `mfe_value` are the share of the position's excursion that belongs to the units it closed, so the per-fill formulas below hold on every row.
 
-The excursions run from the entry fill through the exit fill: every held bar's high and low count, and the exit price is the last point, so a trade's realized move always lies inside its own excursion (MFE is at least the gross profit, MAE at least the gross loss). `realized_pnl` is net of commissions, so compare it with the excursion after adding the row's commission back. A run completed before the exit fill was part of the excursion can show a realized move outside it; re-run the strategy rather than analyse that log.
+The excursions run from the entry fill through the exit fill: every held bar's high and low count, and the exit price is the last point, so a trade's realized move always lies inside its own excursion (MFE is at least the gross profit, MAE at least the gross loss). `realized_pnl` is net of commissions, so compare it with the excursion after adding the row's commission back.
 
 ## Per closing fill
 
 ```
-entry_cost      = realized_pnl / (pnl_pct / 100)            (pnl_pct != 0)
-avg_entry_price = price - realized_pnl / quantity            (long)
-                = price + realized_pnl / quantity            (short cover)
+entry_cost      = quantity * price - realized_pnl - commission    (long)
+                = quantity * price + realized_pnl + commission    (short cover)
+avg_entry_price = entry_cost / quantity
+return_pct      = realized_pnl / entry_cost * 100
 MAE_pct         = |mae_value| / entry_cost * 100             (mae_value is stored negative)
 MFE_pct         = mfe_value / entry_cost * 100
 initial_risk    = realized_pnl / r_multiple                  (r_multiple != 0)
 MAE_R           = |mae_value| / initial_risk
 MFE_R           = mfe_value / initial_risk
 MFE_captured    = (realized_pnl + commission) / mfe_value    (mfe_value > 0; at most 1 by construction)
-give_back_pct   = MFE_pct - pnl_pct                          (how far it fell from its best)
+give_back_pct   = MFE_pct - return_pct                        (how far it fell from its best)
 ```
 
-When `pnl_pct` is 0 (a breakeven trade) use `quantity * avg_entry_price` from a neighbouring formula or skip the row for ratios. When `r_multiple` is 0 or empty, skip the R forms.
+When `r_multiple` is 0 or empty, skip the R forms.
 
 `initial_risk` is the run's risk anchor applied to the entry (`portfolio.risk_anchor` in the strategy document: a percent of entry, a money distance, or an ATR multiple). It is analytics only; it never closed a trade.
 

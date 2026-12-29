@@ -10,7 +10,7 @@ Read: `actual_final_equity` against `median_final_equity` and the CI (`final_equ
 
 Trap: the paths are built from the run's own closed-trade P&L; they say nothing about trades the strategy never took. Few trades give a wide CI by construction.
 
-The "actual" figures are on that same closed-trade path, not the run's bar-by-bar equity: `actual_final_equity` is starting cash plus the sum of closed-trade P&L, with dividends left out (the section's `excluded_dividends` gives their count and total), and `actual_max_drawdown_pct` is the deepest dip of that step path, which never sees an open position's swings. So they differ from the summary's `final_equity` (by the dividends) and `max_drawdown_pct` (which is usually deeper). That is the method, not a discrepancy; compare the actual figures with the simulated ones beside them, not with the summary.
+The "actual" figures are on that same closed-trade path, not the run's bar-by-bar equity: `actual_final_equity` is starting cash plus the sum of closed-trade P&L, dividends included (`excluded_dividends` is what a position still open at the end was paid), and `actual_max_drawdown_pct` is the deepest dip of that step path, which never sees an open position's swings. So they differ from the summary's `final_equity` (by the position still open at the end) and `max_drawdown_pct` (which is usually deeper). That is the method, not a discrepancy; compare the actual figures with the simulated ones beside them, not with the summary.
 
 ## Trade Sequence (`trade_sequence`)
 
@@ -18,7 +18,7 @@ Reorders the same closed trades without replacement, so every path ends at the s
 
 Read: `max_drawdown_percentile_rank` (higher is milder than most orderings), `longest_losing_streak` and `longest_time_underwater` each with actual, median, p95 and percentile rank; `risk_of_ruin_pct`, the orderings that fell to half the starting capital.
 
-Trap: a run whose actual drawdown ranks near the p95 of its own orderings got a kind order; expect worse. The actual values are measured on the closed-trade step path, as in Monte Carlo (dividends excluded, open-position swings unseen), so they differ from the summary's drawdown and streaks measured on bar equity.
+Trap: a run whose actual drawdown ranks near the p95 of its own orderings got a kind order; expect worse. The actual values are measured on the closed-trade step path, as in Monte Carlo (open-position swings unseen), so they differ from the summary's drawdown and streaks measured on bar equity.
 
 ## Hold-Out (`hold_out`)
 
