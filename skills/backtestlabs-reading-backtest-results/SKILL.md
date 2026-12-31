@@ -71,7 +71,7 @@ Report what the numbers show. Give no verdict on whether to trade it and no sizi
 
 ## References
 
-- `references/metrics.md`: every summary value and how to read it.
+- `references/metrics.md`: the summary values and how to read them.
 - `references/validations.md`: the ten validations, what each answers and the fields to read.
 - `references/charts.md`: which chart answers which question.
 - `references/engine-rules.md`: engine facts that change how a result reads.

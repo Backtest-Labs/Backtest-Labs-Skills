@@ -21,7 +21,7 @@ Going out, `export_code` writes the strategy's signal logic, so never write it b
 1. **Read the script.** List its data and timeframes, indicators, entry and exit conditions, sizing, stops and targets, and anything it keeps between bars.
 2. **Map it to nodes** with `references/node-mapping.md`, and take the fields from `get_document_reference`. List what has no node, and tell the user before building.
 3. **Build and run it** with backtesting-a-strategy, using the script's own timeframe, costs and sizing.
-4. **Export it back** in the script's language and compare: indicator settings and sources, each condition and its strictness, the bar a signal fires on, and the exits. `references/pine-and-parity.md` has the known differences.
+4. **Export it back** in the script's language and compare: indicator settings and sources, each condition and its strictness, the bar a signal fires on, and the exits. `references/pine-and-parity.md` explains timing and signal counts.
 5. **Report** the mapping, the differences and their effect, and the backtest's headline.
 
 ## Report template
@@ -41,5 +41,5 @@ Report what the code does and where it differs. Give no verdict on whether to tr
 
 ## References
 
-- `references/pine-and-parity.md`: known differences between the engine, TA-Lib and Pine, and why signal counts differ.
-- `references/node-mapping.md`: Pine and TA-Lib calls to nodes, and what has no node.
+- `references/pine-and-parity.md`: how the exports match the engine, signal timing, and why signal counts differ.
+- `references/node-mapping.md`: Pine calls to nodes, and what has no node.
