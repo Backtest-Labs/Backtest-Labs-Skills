@@ -27,7 +27,7 @@
 |---|---|---|---|
 | `time_zone` | An IANA name such as `America/New_York`, or `UTC`. | The file's times are clock times with no zone. | Which bars each trade is valued on, and each day's boundary. |
 | `starting_capital` | A number above zero, in the file's currency. | The file neither states nor implies it. | Every percentage, the drawdown, and the equity each validation starts from. |
-| `interval` | `1m`, `3m`, `5m`, `15m`, `30m`, `1h`, `2h`, `4h`, `12h`, `1d`, `1w` or `1mo`. | The file does not state it and its trades can be valued on price data (a symbol is matched to a ticker). | The bars each trade is followed on and the grid returns are scored on. |
+| `interval` | `1m`, `3m`, `5m`, `10m`, `15m`, `30m`, `1h`, `2h`, `4h`, `12h`, `1d`, `1w` or `1mo`. | The file does not state it and its trades can be valued on price data (a symbol is matched to a ticker). | The bars each trade is followed on and the grid returns are scored on. |
 | `pnl_basis` | `net` (P&L already after commission and swap) or `gross` (before them). | The file carries costs and does not say. | Whether costs are taken off each trade's P&L. |
 | `date_order` | `dmy` or `mdy`. | A date such as 03/04/2026 reads either way and the file does not settle it. | Every date. An order the file's dates contradict is refused. |
 | `sizing` | `fixed` or `percent_of_equity`. | Never. | How Monte Carlo, Trade Sequence, Hold-Out, Rolling Window and Cost Stress replay each trade. |
