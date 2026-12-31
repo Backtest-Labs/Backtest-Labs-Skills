@@ -1,29 +1,29 @@
 # Scorecard rubric
 
-Per test, the trap and what it leaves open. The scorecard names the numbers to report; the `units` in each answer define them.
+What each test can hide, and what it leaves open.
 
 | Test | Trap | Leaves open |
 |---|---|---|
-| Sample | Below about 30 closed trades the trade-based tests describe a handful of outcomes. | Everything: nothing can be concluded from a thin sample. |
-| Hold-Out | One split; the out-of-sample half is also one period's market. | Whether the later half was a friendlier market (compare its buy-and-hold CAGR), and whether the result repeats across more splits. |
-| Rolling Window | Rolling windows overlap, so one good stretch lifts several. | Why the worst window lost (Market Regime, trade-log-forensics on that span). |
-| Walk Forward | An efficiency above 100% is luck or a trend the optimizer could not see, not strength. | The parameter value to use (walk-forward-parameter-selection). |
-| Parameter Sensitivity | One parameter at a time, so no interactions. A null `most_sensitive_parameter` means no tested value scored below the set one: the set values are a local minimum, which is its own warning. | Whether the set value sits on a plateau or a peak (the section's points and surface). |
-| Overfitting | The benchmark is this pool only; every change made after reading it is a trial it does not count. | Path risk and costs. |
-| Monte Carlo | It resamples the run's own trades, so it cannot produce a loss the strategy never took. | Whether the trades are representative (the time-based tests). |
-| Trade Sequence | A high drawdown rank means a kind order; `max_drawdown_p5_pct` is the figure to plan for. | Sizing, which is the user's. |
-| Cost Stress | Still profitable at 3x with a steep `profit_change_per_1x_cost_pct` is survival on a shrinking margin. | Whether the base costs are realistic for the user's venue (the capacity figures). |
-| Execution Robustness | The delay is in bars: read it against `avg_hold_bars`. | Whether the user's own execution is one bar late or two. |
-| Market Regime | A long-only strategy losing in downtrends is the market; compare the benchmark's loss in the same regime. | Whether a gate on the losing regime would have kept the gains. |
+| Sample | Under about 30 closed trades, every trade-based test describes a handful of outcomes. | Everything. |
+| Hold-Out | It is one split, and the later half is one market. | Whether the later half was an easier market. Compare its buy-and-hold CAGR. |
+| Rolling Window | Rolling windows overlap, so one good stretch lifts several. | Why the worst window lost. |
+| Walk Forward | An efficiency above 100% is luck or a trend, not strength. | Which value to use (walk-forward-parameter-selection). |
+| Parameter Sensitivity | One parameter at a time, so it misses interactions. A null `most_sensitive_parameter` means every tested value did at least as well as the set one. | Whether the set value is on a plateau or a peak. |
+| Overfitting | It only counts this pool, not other changes the user has tried. | Path risk and costs. |
+| Monte Carlo | It reuses the run's own trades, so it can't produce a worse one. | Whether those trades are typical. |
+| Trade Sequence | A high drawdown rank means a lucky order. Plan for `max_drawdown_p5_pct`. | Sizing. |
+| Cost Stress | Still profitable at 3x with a steep `profit_change_per_1x_cost_pct` is a thin margin. | Whether the base costs fit the user's market. |
+| Execution Robustness | The delay is in bars, so read it against `avg_hold_bars`. | How late the user's own orders are. |
+| Market Regime | A long-only strategy that loses in downtrends may only be following the market. Compare the benchmark in the same regime. | Whether a filter would have kept the gains. |
 
 ## Cross-reads
 
 | Pair | What the combination says |
 |---|---|
-| Hold-Out fine, PBO high | The set values held in the later half, but so would many neighbours; the result is a region, not these numbers. Read Sensitivity's plateau. |
-| WFE passing, `parameters_jumpy` true | Re-optimizing worked by chasing; the user cannot pick one value from it. Walk-forward-parameter-selection or a wider plateau. |
-| Cost Stress profitable at 3x, Execution delayed Sharpe far below baseline, short holds | The profit is in the first bar after the signal; costs do not kill it but a late fill does. Execution is the risk, not fees. |
-| Monte Carlo rank near 50, Trade Sequence drawdown rank high | The outcome is typical of its trades; the drawdown was a kind order. Plan for `max_drawdown_p5_pct`. |
-| Rolling `trend` weakening, Walk Forward later windows losing | The edge is fading through the period, in both tests. Regime timeline shows where. |
-| Regime spread large, Rolling consistency low | The strategy works in one condition and the windows without it lose. A gate is the test, not a verdict. |
-| Sensitivity worst far below baseline, Overfitting DSR high | The Sharpe stands after the deflation but a nearby setting breaks it; the pool was built around these values. |
+| Hold-Out fine, PBO high | The strategy held up, but so would many nearby settings. The numbers chosen aren't special. |
+| WFE passing, `parameters_jumpy` true | Re-tuning worked, but no single value stands out. |
+| Cost Stress profitable at 3x, delayed Sharpe far lower, short holds | The profit is in the first bar after the signal. Late fills are the risk, not fees. |
+| Monte Carlo rank near 50, Trade Sequence drawdown rank high | A typical outcome with a lucky order. Plan for `max_drawdown_p5_pct`. |
+| Rolling `trend` weakening, later Walk Forward windows losing | The edge is fading. |
+| Large regime spread, low rolling consistency | It works in one kind of market. |
+| Sensitivity's worst far below baseline, DSR high | The Sharpe is unlikely to be chance, but a nearby setting breaks it. |

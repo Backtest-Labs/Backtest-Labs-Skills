@@ -1,41 +1,33 @@
 # Audit settings
 
-The `validation` section as saved for the audit. A present section carries all ten validations with every key, enabled or not. Values keep to the ranges in the document reference's `validation_settings`.
+Use these where the saved strategy has no setting of its own. The `validation` section needs all ten validations with every key. The accepted ranges are in the document reference's `validation_settings`.
 
-```json
-"validation": {
-  "monteCarlo":           {"enabled": true,  "simulations": 1000, "confidenceLevel": 0.95},
-  "tradeSequence":        {"enabled": true,  "permutations": 1000},
-  "marketRegime":         {"enabled": true},
-  "holdOut":              {"enabled": true,  "splitRatio": 0.5, "exportTrades": false},
-  "rollingWindow":        {"enabled": true,  "numWindows": 5, "mode": "non_overlapping", "exportTrades": false},
-  "costStress":           {"enabled": true},
-  "executionRobustness":  {"enabled": true,  "exportTrades": false},
-  "parameterSensitivity": {"enabled": true,  "variationPercent": 15, "variationsPerParam": 4, "parameterScope": "all",
-                           "selectedParams": [], "surfaceGridSize": 3, "surfaceAxes": {"mode": "auto"},
-                           "rankMetric": "sharpe", "exportTrades": false},
-  "overfitting":          {"enabled": true,  "nTrials": 50, "spreadPercent": 20, "cscvSlices": 16,
-                           "rankMetric": "sharpe", "exportTrades": false},
-  "walkForward":          {"enabled": true,  "mode": "rolling", "numRuns": 10, "oosPercent": 20, "objective": "car_mdd",
-                           "selectedParams": [ {"node_id": "<id>", "param": "<key>", "min": <v>, "max": <v>, "steps": 5} ],
-                           "exportTrades": false}
-}
-```
+| Validation | Audit settings |
+|---|---|
+| `monteCarlo` | `simulations` 1000, `confidenceLevel` 0.95 |
+| `tradeSequence` | `permutations` 1000 |
+| `marketRegime`, `costStress`, `executionRobustness` | on, nothing to set |
+| `holdOut` | `splitRatio` 0.5 |
+| `rollingWindow` | `numWindows` 5, `mode` `non_overlapping` |
+| `parameterSensitivity` | `variationPercent` 15, `variationsPerParam` 4, `parameterScope` `all`, `surfaceGridSize` 3, `surfaceAxes` auto, `rankMetric` `sharpe` |
+| `overfitting` | `nTrials` 50, `spreadPercent` 20, `cscvSlices` 16, `rankMetric` `sharpe` |
+| `walkForward` | `mode` `rolling`, `numRuns` 10, `oosPercent` 20, `objective` `car_mdd`, one or two `selectedParams` |
+
+Set `exportTrades` to false where it exists.
 
 ## Choosing the Walk Forward parameters
 
-- One or two parameters, each a `tunable_keys` entry of its node (`get_document_reference` with the type). A list key is named one item at a time: `periods[0]`, `periods[1]`.
-- The key must shape an output the graph reads on the way to a trade; a key that only changes a drawn line does not resolve and is a run problem.
-- `min` and `max` inside the key's tunable range; `steps` 1 to 5. Every value tried, with the node's other settings, must keep the node's own rules: a crossover's fast period stays below its slow one, oversold below overbought. A sweep that would break one is a run problem.
-- Prefer the parameter the strategy's logic turns on: the period of the entry indicator, the threshold of the entry oscillator, a stop or target value.
-- Combinations are the product of the steps; two parameters at five steps are 25 combinations per window, on 10 windows 250 backtests. Mention the count with the runtime remaining, or the price on Pay-Per-Run; the wall-clock estimate is `run_backtest`'s own `estimate` label, not a figure of yours.
+- Pick one or two `tunable_keys` the strategy turns on: the entry indicator's period or threshold, a stop or a target. A list item is named `periods[0]`.
+- The parameter has to affect a trade. One that only changes a drawn line is a run problem.
+- Keep `min` and `max` inside the tunable range, with 1 to 5 `steps`. Every value tried must keep the node's own rules, such as a fast period below the slow one.
+- Two parameters at five steps are 25 combinations per window, so 250 backtests on 10 windows. Tell the user the count.
 
 ## Overfitting and Sensitivity
 
-Overfitting varies every nonzero tunable parameter together within `spreadPercent` and runs `nTrials` variants over the full period; 50 trials at 20% is the audit default. Sensitivity moves each parameter on its own; `parameterScope` `all` tests every parameter that resolves. Leave it at `all`: a parameter whose set value is 0 (a Price node's lag, an offset) is reported as invalid with the reason that a relative variation of zero is undefined, it costs no backtest, and switching to `selected` only to skip it narrows the test and makes the result a selected-parameter sensitivity. Use `selected` only when the user names the parameters.
+Overfitting varies every nonzero parameter together. Sensitivity moves each one alone. Keep `parameterScope` at `all`: a parameter set to 0 is reported as invalid and costs nothing. Use `selected` only when the user names the parameters.
 
-The ranking metric is Sharpe for Sensitivity and Overfitting, and the Walk Forward objective is `car_mdd` (annual return over max drawdown), because `car_mdd` is not offered as an Overfitting ranking metric: drawdown depends on the bar order the cross-validation splits do not keep. So the three cannot share one metric; say so in the scorecard. When the user names a metric that all three offer (`sharpe`, `profit_factor`), use it for all three. A saved strategy's own choices win over these defaults.
+`car_mdd` isn't offered for Sensitivity or Overfitting, so the defaults use different metrics. Say so in the scorecard. When the user names `sharpe` or `profit_factor`, use it for all three.
 
 ## Rolling window mode
 
-`non_overlapping` is the stricter reading (one good stretch lifts one window only); `rolling` is the editor's default and what a saved strategy usually carries. Keep the saved mode unless the user asks for the stricter one, and say which one the scorecard used.
+`non_overlapping` is stricter, because one good stretch lifts one window only. Keep the saved mode unless the user asks for the other, and say which one the scorecard used.

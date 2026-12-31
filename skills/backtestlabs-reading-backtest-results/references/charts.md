@@ -1,6 +1,6 @@
 # Charts
 
-`get_chart` with run id and ticker alone lists the pages and each chart's id, title and what it shows. With `page` it returns every chart of the page; with `chart` as well, that one chart. Each image costs about 1,250 to 1,600 tokens and a page returns up to six. `visuals` false returns each chart's data as text (the series, downsampled, and the annotated values with units) and no image: use it by default, and fetch an image only when the user wants to see the shape or asks for the picture.
+`visuals` false returns a chart's data as text. Use it by default, and fetch an image when the user wants to see one. Each image uses about 1,250 to 1,600 tokens.
 
 ## Which chart answers which question
 
@@ -13,9 +13,9 @@
 | How long and how deep underwater | `drawdown` | `underwater` |
 | How much time at each depth | `drawdown` | `drawdown_distribution` |
 | Steady edge or a few big trades | `trade_distribution` | `net_pnl_cumulative` |
-| Entry and exit quality per trade | `trade_distribution` | `mae_mfe` (percent of entry, winners and losers apart) |
+| Entry and exit quality per trade | `trade_distribution` | `mae_mfe` |
 | Shape of trade P&L | `trade_distribution` | `pnl_histogram` |
-| Does the exit weekday matter | `trade_distribution` | `day_of_week` (average R by exit weekday); an intraday run has `hour_day_heatmap` (by exit time and weekday) in its place |
+| Does the exit weekday matter | `trade_distribution` | `day_of_week`, or `hour_day_heatmap` on an intraday run |
 | Did holding longer pay | `trade_distribution` | `duration_vs_payoff` |
 | How long are winners held against losers | `trade_distribution` | `holding_period_distribution` |
 | Is the Sharpe stable over time | `rolling_metrics` | `rolling_sharpe` |
@@ -29,8 +29,8 @@
 | Each window's equity | `validation_rolling_window` | `window_equity_curves` |
 | Equity at each cost level | `validation_cost_stress` | `equity_curves_under_stress` |
 
-Pages for execution robustness, parameter sensitivity, walk forward and overfitting appear in the list only when that validation ran on the ticker; read their chart ids from the list.
+The list from `get_chart` also has pages for execution robustness, parameter sensitivity, walk forward and overfitting when they ran.
 
 ## Reading the text form
 
-With `visuals` false each chart comes as its series (downsampled) and the values the image would annotate, with units. Quote the annotated values (the max drawdown point, the percentile, the breakeven multiplier) rather than reading points off the series.
+Quote the annotated values, such as the max drawdown point or the breakeven multiplier, instead of reading points off the series.

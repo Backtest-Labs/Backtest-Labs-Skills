@@ -1,28 +1,28 @@
 ---
 name: backtestlabs-porting-and-exporting-code
-description: Exports a completed Backtest Labs backtest as Pine Script or Python signal code with the export tool, never hand-written, and ports a Pine Script or Python strategy the user already has into a Backtest Labs node graph, runs it, and checks parity by exporting it back. Use when the user asks for Pine Script, a TradingView indicator or alert, Python code, to run a strategy outside Backtest Labs, or to bring an existing script into Backtest Labs. Not for building a strategy from prose (backtesting-a-strategy).
+description: Exports a completed Backtest Labs backtest as Pine Script or Python, and turns the user's own Pine Script or Python strategy into a Backtest Labs strategy and checks that the two match. Use when the user asks for Pine Script, a TradingView indicator or alert, or Python code, wants to run a strategy outside Backtest Labs, or wants to bring an existing script in. Not for building a strategy from a description (backtesting-a-strategy).
 ---
 
 # Porting and exporting code on Backtest Labs
 
-Two directions, one parity rule. Out: `export_code` reproduces the engine's signal logic for a completed backtest, so the code is never written by hand. In: a script's indicators and conditions map to nodes, the graph is run, and the export of that graph is diffed against the original script to find what the port changed.
+Going out, `export_code` writes the strategy's signal logic, so never write it by hand. Coming in, a script's indicators and conditions become nodes, and exporting the result shows what the port changed.
 
 ## Exporting
 
-1. **Prerequisites.** `get_account.code_export` says whether the plan includes export. The run must be a completed backtest (`list_runs`; the most recent are kept, as many as `get_account`'s `runs_kept`). The tool refuses a strategy with a node the language cannot export and names each one with its reason; relay them and stop.
-2. **Call** `export_code` with `run_id`, `language` (`pine` or `python`), `signal_types` (`both` by default: one file with both signals; `buy` and `sell` each give their own file), and for Python `include_formatter` true when the user has to shape their own data. The answer is a JSON header (strategy name, options, each file's name and length) followed by each file's full text in that order, each file its own text block. A client that joins the blocks into one string shows no marker between files: split them by the header's `characters` counts, in order.
-3. **Describe the input** from the README's section "The data the backtest ran on": the interval, the session, how the bars are built and the price adjustment. The example rows in the code show the frame's shape, not the interval.
-4. **Deliver the files verbatim**, each in its own code block under its file name. Do not trim headers, comments, alert titles or the warm-up note. If length forces a cut, say what was left out.
-5. **Relay the README's notes** in your own words: the data the run used (step 3); signals fire on the bar whose close meets the condition and the export does not shift them; the user's system places the order on the next bar; the raw signal count is higher than the backtest's trade count because the engine filters by portfolio state; the warm-up lead-in in bars or sessions the README computes for this strategy; for Pine, the script is an indicator, not a strategy, alerts are set to Once Per Bar Close, and the chart's timeframe, extended hours setting and dividend adjustment are set to match the run.
-6. **Readiness, when the user means to trade it.** Read beside the export: the run's `cost_stress` and `execution_robustness` blocks (a one-bar delay is what their system adds), the `trade_analysis` capacity figures (fill size against daily volume), and the warm-up lead-in. Say what each number implies for running the signals live; no verdict. To watch the strategy on live prices first, paper-trading-a-strategy.
+1. **Check it can be exported.** `get_account` says whether the plan includes `code_export`. The run must be a completed backtest (`list_runs`). If a node can't be exported, relay the reason the tool gives and stop.
+2. **Call** `export_code` with the `language`. Set `include_formatter` for Python when the user has to shape their own data. The answer is a JSON header, then each file's text in the order the header lists them. If a client joins the files, split them by the header's `characters`.
+3. **Describe the data** from the README: interval, session, how bars are built and price adjustment.
+4. **Give the files unchanged**, each in its own code block under its file name. If you have to cut one, say what is missing.
+5. **Pass on the README's notes.** Signals fire on the bar that meets the condition, and the order goes on the next bar. There are more signals than backtest trades, because the engine skips signals it can't act on. Indicators need the warm-up it states. The Pine file is an indicator with alerts, not a TradingView strategy, and the chart has to match the run's settings.
+6. **If the user means to trade it,** read `cost_stress`, `execution_robustness` and the capacity figures in `trade_analysis`, and say what each means for running the signals live. paper-trading-a-strategy runs it on live prices first.
 
 ## Porting a script in
 
-1. **Read the script** and list, in order: the data it reads (timeframe, source price, any second timeframe), each indicator with its parameters and source, each entry and exit condition as a comparison or crossing, position rules (long only, pyramiding, sizing), stops and targets, and anything stateful (variables carried between bars, loops, arrays).
-2. **Map to nodes** with `references/node-mapping.md` and `get_document_reference` for the exact fields. Each indicator becomes a node whose output lines carry its values; each comparison becomes a Crossover (cross or state) or Relation node; `and`/`or` become And and Or nodes; a stop or target becomes a Stop Loss, Profit Target or Trailing Stop node from a captured entry. List what has no node: a second timeframe, pyramiding beyond merged entries, intrabar execution, custom loops and arrays, `varip`, order sizing by equity curve. State each as a divergence before building.
-3. **Build and run** with backtesting-a-strategy: the spec card from the script's settings (timeframe, costs, sizing), the graph from the mapping, `create_strategy`, `run_backtest`, `get_results`.
-4. **Export back** in the script's language and diff against the original: indicator parameters and sources; the operator and strictness of each condition (the engine's crossing is `A[t] > B[t]` and `A[t-1] <= B[t-1]`, with no cross while either previous value is undefined; a stop, target or trailing level fires on its first bar when the close is already beyond it, in the engine and in both exports); which bar a signal fires on; the exits. Known math divergences are in `references/pine-and-parity.md`.
-5. **Report**: the mapping table (script element, node, field values), the divergences with their effect, the run's headline, and the diff. The user's original script stays the reference for what they meant; the engine is the reference for what the export does.
+1. **Read the script.** List its data and timeframes, indicators, entry and exit conditions, sizing, stops and targets, and anything it keeps between bars.
+2. **Map it to nodes** with `references/node-mapping.md`, and take the fields from `get_document_reference`. List what has no node, and tell the user before building.
+3. **Build and run it** with backtesting-a-strategy, using the script's own timeframe, costs and sizing.
+4. **Export it back** in the script's language and compare: indicator settings and sources, each condition and its strictness, the bar a signal fires on, and the exits. `references/pine-and-parity.md` has the known differences.
+5. **Report** the mapping, the differences and their effect, and the backtest's headline.
 
 ## Report template
 
@@ -32,14 +32,14 @@ Run: <strategy>, <ticker>, <interval>, <period>
 Files: <name (characters)> ...                          (export)
 Mapping: <script element> -> <node type> {<fields>} ...  (port)
 Divergences: <construct>: <what the port does instead, effect on signals>
-Parity: <what the export-back diff matched and what it did not>
-Readiness (if asked): cost stress breakeven <x>x; execution avg delayed Sharpe <x> vs baseline <x>; capacity p95 <x>% of ADV; warm-up <n bars>
+Parity: <what matched when exported back and what did not>
+Readiness (if asked): cost stress breakeven <x>x; average delayed Sharpe <x> vs baseline <x>; capacity p95 <x>% of daily volume; warm-up <n bars>
 How to read it: <two sentences>
 ```
 
-Report what the code does and where it differs. No verdict on whether to trade it.
+Report what the code does and where it differs. Give no verdict on whether to trade it.
 
 ## References
 
-- `references/pine-and-parity.md`: the divergences between TA-Lib, the engine and Pine, and reconciling signal counts.
-- `references/node-mapping.md`: Pine `ta.*` and TA-Lib calls to node types and fields; conditions to operator nodes; what has no node.
+- `references/pine-and-parity.md`: known differences between the engine, TA-Lib and Pine, and why signal counts differ.
+- `references/node-mapping.md`: Pine and TA-Lib calls to nodes, and what has no node.
