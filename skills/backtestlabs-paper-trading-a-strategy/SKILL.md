@@ -11,7 +11,7 @@ A session runs the saved strategy forward on live prices, with the backtest's ow
 
 1. **The strategy.** Find it with `list_strategies` and read its tickers, interval and `revision` with `get_strategy`.
 2. **Whether it can start.** Call `list_paper_trading` with `strategy_id`. If `backtested` is false, backtest it first (backtesting-a-strategy). If a session is already running, read that one.
-3. **The limit and the price.** In `get_account`, `paper_trading` gives the limit and how many are running. At the limit, show the running sessions and let the user pick one to stop. On Pay-Per-Run there is no limit: tell the user `wallet.paper_month_price` and the balance. On Free a session stops after 90 days.
+3. **The limit and the price.** In `get_account`, `paper_trading` gives the limit and how many are running. At the limit, show the running sessions and let the user pick one to stop. On Pay-Per-Run there is no limit: tell the user `wallet.paper_month_price` and the balance. On Free a session stops after 90 days. On every other plan a session stops after 90 days without being viewed, and reading it with `get_paper_trading` counts as a view.
 4. **What a start does.** Tell the user the strategy can't be edited or deleted while it runs. To keep editing, save a copy first and paper trade one of the two. The session starts from the first bar of the day: the UTC day for crypto, the exchange's trading day for a stock, or the next session when the market hasn't opened.
 5. **Start** with `start_paper_trading`. Report the tickers, the interval and `charged`, and keep the new `revision` for the next update.
 
